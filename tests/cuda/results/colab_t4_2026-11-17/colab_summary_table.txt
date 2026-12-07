@@ -1,0 +1,19 @@
+
+==============================================================================
+HEXCORE FULL CHECK
+==============================================================================
+PASS  host-asan            93s  20 tests run under ASan+UBSan, 1 compile-checked
+PASS  host-racy-plain       4s  demos exit 0 in a normal build
+PASS  host-tsan            25s  4 race-free + 1 deliberate race detected
+PASS  host-clang           36s  all host tests clean under clang++ -Werror -pedantic
+PASS  cmake-host           70s  100% tests passed, 0 tests failed out of 21
+PASS  python-host          29s  13 passed, 4 skipped in 1.81s
+PASS  cuda-numerics        16s  Tesla T4 sm_75: OK: 85 checks, 0 failures
+PASS  cuda-memcheck         1s  ERROR SUMMARY: 0 errors
+PASS  cuda-racecheck       40s  RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+PASS  cuda-layout           8s  All 6 configs agree between GPU and CPU layout math.
+FAIL  cuda-cmake           96s  ctest exit 8
+FAIL  cuda-bench            9s  exit 1
+PASS  torch-ext            77s  4 passed in 2.07s ===============================
+------------------------------------------------------------------------------
+11 passed, 2 failed, 0 skipped (SKIP = NOT verified)

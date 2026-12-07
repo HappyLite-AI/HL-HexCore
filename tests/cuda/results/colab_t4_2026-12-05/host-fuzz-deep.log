@@ -1,0 +1,4 @@
+[-O2 seed 1, 200000 ops] exit 0: OK: 200000 random operations (seed=1), invariants held after every single one
+[-O2 seed 20260101, 200000 ops] exit 0: OK: 200000 random operations (seed=20260101), invariants held after every single one
+[-O2 seed 987654321, 200000 ops] exit 0: OK: 200000 random operations (seed=987654321), invariants held after every single one
+[ASan+UBSan seed 4242, 100000 ops] exit 0: OK: 100000 random operations (seed=4242), invariants held after every single one

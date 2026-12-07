@@ -1,0 +1,7 @@
+Device: Tesla T4 (sm_75)
+486 (precision, head_dim, group, data) combinations tested
+
+OK: 1458 checks, 0 failures
+
+[memcheck] exit 0: ========= ERROR SUMMARY: 0 errors
+[racecheck] exit 0: ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

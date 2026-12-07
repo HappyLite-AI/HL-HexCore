@@ -1,0 +1,78 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/hexcore_fc_cmake_host
+
+ CXX executable test_overflow_regression
+[ 83%] Built target test_overflow_regression
+[ 85%] Building CXX object CMakeFiles/test_fuzz_paged_kv_cache.dir/tests/host/test_fuzz_paged_kv_cache.cpp.o
+[ 88%] Linking CXX executable test_adversarial_boundaries
+[ 88%] Built target test_adversarial_boundaries
+[ 90%] Building CXX object CMakeFiles/test_concurrent_misuse.dir/tests/host/test_concurrent_misuse.cpp.o
+[ 92%] Linking CXX executable test_fuzz_paged_kv_cache
+[ 92%] Built target test_fuzz_paged_kv_cache
+[ 95%] Building CXX object CMakeFiles/bench_paged_kv_cache.dir/benchmarks/host/bench_paged_kv_cache.cpp.o
+[ 97%] Linking CXX executable test_concurrent_misuse
+[ 97%] Built target test_concurrent_misuse
+[100%] Linking CXX executable bench_paged_kv_cache
+[100%] Built target bench_paged_kv_cache
+
+[ 50%] Building CXX object CMakeFiles/test_speculative_prefetch_tsan.dir/tests/host/test_speculative_prefetch.cpp.o
+[100%] Linking CXX executable test_speculative_prefetch_tsan
+[100%] Built target test_speculative_prefetch_tsan
+
+e
+ 2/21 Test  #2: host_paged_kv_cache ...............   Passed    0.00 sec
+      Start  3: host_metrics
+ 3/21 Test  #3: host_metrics ......................   Passed    0.00 sec
+      Start  4: host_exceptions_and_metrics
+ 4/21 Test  #4: host_exceptions_and_metrics .......   Passed    0.00 sec
+      Start  5: host_speculative_prefetch
+ 5/21 Test  #5: host_speculative_prefetch .........   Passed    0.07 sec
+      Start  6: host_fault_tolerance
+ 6/21 Test  #6: host_fault_tolerance ..............   Passed    0.00 sec
+      Start  7: host_abi_stability
+ 7/21 Test  #7: host_abi_stability ................   Passed    0.00 sec
+      Start  8: host_admission_watermark
+ 8/21 Test  #8: host_admission_watermark ..........   Passed    0.00 sec
+      Start  9: host_copy_on_write
+ 9/21 Test  #9: host_copy_on_write ................   Passed    0.00 sec
+      Start 10: host_lru_eviction
+10/21 Test #10: host_lru_eviction .................   Passed    0.00 sec
+      Start 11: host_memory_safety_preflight
+11/21 Test #11: host_memory_safety_preflight ......   Passed    0.00 sec
+      Start 12: host_combinatorial_stress
+12/21 Test #12: host_combinatorial_stress .........   Passed    0.03 sec
+      Start 13: host_extreme_boundary_attacks
+13/21 Test #13: host_extreme_boundary_attacks .....   Passed    0.01 sec
+      Start 14: host_extreme_concurrency_stress
+14/21 Test #14: host_extreme_concurrency_stress ...   Passed    0.48 sec
+      Start 15: host_prometheus_exporter
+15/21 Test #15: host_prometheus_exporter ..........   Passed    0.00 sec
+      Start 16: host_prometheus_hardening
+16/21 Test #16: host_prometheus_hardening .........   Passed    2.05 sec
+      Start 17: host_overflow_regression
+17/21 Test #17: host_overflow_regression ..........   Passed    0.00 sec
+      Start 18: host_adversarial_boundaries
+18/21 Test #18: host_adversarial_boundaries .......   Passed    0.00 sec
+      Start 19: host_fuzz_paged_kv_cache
+19/21 Test #19: host_fuzz_paged_kv_cache ..........   Passed    7.74 sec
+      Start 20: host_concurrent_misuse
+20/21 Test #20: host_concurrent_misuse ............   Passed    0.00 sec
+      Start 21: host_speculative_prefetch_tsan
+21/21 Test #21: host_speculative_prefetch_tsan ....***Failed    0.01 sec
+FATAL: ThreadSanitizer: unexpected memory mapping 0x5ac0a8e95000-0x5ac0a8e97000
+
+
+95% tests passed, 1 tests failed out of 21
+
+Total Test time (real) =  10.43 sec
+
+The following tests FAILED:
+	 21 - host_speculative_prefetch_tsan (Failed)
+Errors while running CTest

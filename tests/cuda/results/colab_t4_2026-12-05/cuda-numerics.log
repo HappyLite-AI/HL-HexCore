@@ -1,0 +1,57 @@
+Device: Tesla T4 (sm_75), 40 SMs
+[FP16]
+  decode  FP16 max|err| = 4.748e-04
+  split-K FP16 requested=2  effective=2  max|err| = 4.748e-04
+  split-K FP16 requested=3  effective=3  max|err| = 4.748e-04
+  split-K FP16 requested=5  effective=5  max|err| = 4.748e-04
+  split-K FP16 requested=8  effective=7  max|err| = 4.748e-04
+  split-K FP16 requested=64 effective=7  max|err| = 4.748e-04
+  prefill FP16 max|err| = 4.827e-04
+  guard   -1 block sentinel: max|err| vs 48-token truncation = 2.429e-04
+  guard   first block -1 -> zero output: yes
+  guard   over-long token count clamped to 112: max|err| = 1.928e-04
+  guard   split path, over-long token count: max|err| = 1.928e-04
+  guard   split path with -1 block ids: outputs finite = yes
+[INT4]
+  decode  INT4 max|err| = 4.880e-04
+  split-K INT4 requested=2  effective=2  max|err| = 4.880e-04
+  split-K INT4 requested=3  effective=3  max|err| = 4.880e-04
+  split-K INT4 requested=5  effective=5  max|err| = 4.880e-04
+  split-K INT4 requested=8  effective=7  max|err| = 4.880e-04
+  split-K INT4 requested=64 effective=7  max|err| = 4.880e-04
+  prefill INT4 max|err| = 4.830e-04
+[INT2]
+  decode  INT2 max|err| = 4.832e-04
+  split-K INT2 requested=2  effective=2  max|err| = 4.832e-04
+  split-K INT2 requested=3  effective=3  max|err| = 4.832e-04
+  split-K INT2 requested=5  effective=5  max|err| = 4.832e-04
+  split-K INT2 requested=8  effective=7  max|err| = 4.832e-04
+  split-K INT2 requested=64 effective=7  max|err| = 4.832e-04
+  prefill INT2 max|err| = 4.877e-04
+[long-context]
+  long-ctx FP16 lens={8192,4097,33} requested=1   effective=1   max|err| = 2.431e-04
+  long-ctx FP16 lens={8192,4097,33} requested=0   effective=27  max|err| = 2.431e-04
+  long-ctx FP16 lens={8192,4097,33} requested=20  effective=20  max|err| = 2.431e-04
+  long-ctx FP16 lens={8192,4097,33} requested=64  effective=64  max|err| = 2.431e-04
+  long-ctx FP16 lens={8192,4097,33} requested=128 effective=128 max|err| = 2.431e-04
+  long-ctx INT4 lens={8192,4097,33} requested=1   effective=1   max|err| = 2.412e-04
+  long-ctx INT4 lens={8192,4097,33} requested=0   effective=27  max|err| = 2.412e-04
+  long-ctx INT4 lens={8192,4097,33} requested=20  effective=20  max|err| = 2.412e-04
+  long-ctx INT4 lens={8192,4097,33} requested=64  effective=64  max|err| = 2.412e-04
+  long-ctx INT4 lens={8192,4097,33} requested=128 effective=128 max|err| = 2.412e-04
+  long-ctx INT2 lens={8192,4097,33} requested=1   effective=1   max|err| = 2.431e-04
+  long-ctx INT2 lens={8192,4097,33} requested=0   effective=27  max|err| = 2.431e-04
+  long-ctx INT2 lens={8192,4097,33} requested=20  effective=20  max|err| = 2.431e-04
+  long-ctx INT2 lens={8192,4097,33} requested=64  effective=64  max|err| = 2.431e-04
+  long-ctx INT2 lens={8192,4097,33} requested=128 effective=128 max|err| = 2.431e-04
+[bench]
+  bench   batch=1 ctx=8192 kv_heads=8  single-CTA: 8967.0 us/launch, 3.7 GB/s effective KV read
+  bench   batch=1 ctx=8192 kv_heads=8  split-K (auto, S=20): 732.2 us/launch, 45.8 GB/s  => 12.2x faster
+  bench   batch=8 ctx=8192 kv_heads=8  single-CTA: 6853.4 us/launch, 39.2 GB/s effective KV read
+  bench   batch=8 ctx=8192 kv_heads=8  split-K (auto, S=3): 5882.9 us/launch, 45.6 GB/s  => 1.2x faster
+  bench   batch=32 ctx=8192 kv_heads=8  single-CTA: 20039.4 us/launch, 53.6 GB/s effective KV read
+  bench   batch=32 ctx=8192 kv_heads=8  split-K (auto, S=1): 20330.1 us/launch, 52.8 GB/s  => 1.0x faster
+  (T4 peak DRAM bandwidth is ~320 GB/s. Timings come from ONE process with 20 iterations each and
+   vary noticeably between runs on shared GPUs: re-run before drawing conclusions from small differences.)
+
+OK: 85 checks, 0 failures

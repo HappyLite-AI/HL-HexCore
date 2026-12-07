@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['major_20or_20a_20flagged_200_20x_20jump_0',['What counts as breaking (MAJOR, or a flagged 0.x jump)',['../md_VERSIONING.html#autotoc_md43',1,'']]],
+  ['materials_1',['SBOM (Software Bill of Materials)',['../md_SECURITY.html#autotoc_md38',1,'']]],
+  ['max_5fallocation_5flatency_5fus_2',['max_allocation_latency_us',['../classhexcore_1_1host_1_1MetricsCollector.html#a4556642046e8863929d9a1ba1bf503e8',1,'hexcore::host::MetricsCollector']]],
+  ['max_5flogical_5fblocks_5fper_5fseq_3',['max_logical_blocks_per_seq',['../structhexcore_1_1host_1_1DeviceBlockTable.html#add20ae9893212a60e939640365ff4b22',1,'hexcore::host::DeviceBlockTable']]],
+  ['md_20and_20adversarial_5ftesting_5freport_20md_4',['Known unresolved (see README.md and ADVERSARIAL_TESTING_REPORT.md)',['../md_CHANGELOG.html#autotoc_md30',1,'']]],
+  ['md_20tt_5',['Adversarial stress testing (multiple rounds, see &lt;tt&gt;ADVERSARIAL_TESTING_REPORT.md&lt;/tt&gt;)',['../index.html#autotoc_md6',1,'']]],
+  ['mean_20what_20they_20usually_20mean_6',['The CUDA carve-out (read this before assuming version numbers mean what they usually mean)',['../md_VERSIONING.html#autotoc_md46',1,'']]],
+  ['memory_20safety_20and_20robustness_20the_20core_20library_7',['1. C++ memory safety and robustness (the core library)',['../md_SECURITY.html#autotoc_md34',1,'']]],
+  ['memoryavailabilitycheck_8',['MemoryAvailabilityCheck',['../structhexcore_1_1host_1_1MemoryAvailabilityCheck.html',1,'hexcore::host']]],
+  ['meta_5fbytes_5fper_5fvector_9',['meta_bytes_per_vector',['../namespacehexcore_1_1host.html#a8f22cca5acb4ac0760d30cc999e324bc',1,'hexcore::host']]],
+  ['metrics_10',['metrics',['../classhexcore_1_1host_1_1PagedKVCache.html#a262730e0f0fbf3e2b54b4bdba00e85e7',1,'hexcore::host::PagedKVCache']]],
+  ['metrics_2ehpp_11',['metrics.hpp',['../metrics_8hpp.html',1,'']]],
+  ['metrics_5f_12',['metrics_',['../classhexcore_1_1host_1_1FaultTolerantKVCache.html#ac688da71c25308bb7a6b991392f2cc04',1,'hexcore::host::FaultTolerantKVCache::metrics_'],['../classhexcore_1_1host_1_1PagedKVCache.html#ad3f27e9071d80588aa14a91b554450b6',1,'hexcore::host::PagedKVCache::metrics_'],['../classhexcore_1_1host_1_1PrometheusExporter.html#a41663c6d4e6391b7371f6dff98a82b41',1,'hexcore::host::PrometheusExporter::metrics_']]],
+  ['metricscollector_13',['metricscollector',['../classhexcore_1_1host_1_1MetricsCollector.html',1,'hexcore::host::MetricsCollector'],['../classhexcore_1_1host_1_1MetricsCollector.html#ab5cff251833441995f6de498019cc134',1,'hexcore::host::MetricsCollector::MetricsCollector()']]],
+  ['migrate_5fsequence_14',['migrate_sequence',['../classhexcore_1_1host_1_1FaultTolerantKVCache.html#ad6dc5be9b33baa04bb87f0055fa66288',1,'hexcore::host::FaultTolerantKVCache']]],
+  ['migrations_5ffailed_15',['migrations_failed',['../classhexcore_1_1host_1_1FaultTolerantKVCache.html#a436dd479a8876183d9ef9df63640f0c4',1,'hexcore::host::FaultTolerantKVCache']]],
+  ['migrations_5ffailed_5f_16',['migrations_failed_',['../classhexcore_1_1host_1_1FaultTolerantKVCache.html#a4555ac0a21bd4b51b5e8a48f2ae3f6d3',1,'hexcore::host::FaultTolerantKVCache']]],
+  ['migrations_5fsucceeded_17',['migrations_succeeded',['../classhexcore_1_1host_1_1FaultTolerantKVCache.html#a5c5967e656ea0f178231d37e351b93d7',1,'hexcore::host::FaultTolerantKVCache']]],
+  ['migrations_5fsucceeded_5f_18',['migrations_succeeded_',['../classhexcore_1_1host_1_1FaultTolerantKVCache.html#a3ea318a127fb7f58661399a3e58b241c',1,'hexcore::host::FaultTolerantKVCache']]],
+  ['min_5fallocation_5flatency_5fus_19',['min_allocation_latency_us',['../classhexcore_1_1host_1_1MetricsCollector.html#a5d0b308b3692f9aef16af6ff3ee5d858',1,'hexcore::host::MetricsCollector']]],
+  ['minor_20',['What counts as MINOR',['../md_VERSIONING.html#autotoc_md44',1,'']]],
+  ['mispredicted_21',['mispredicted',['../classhexcore_1_1host_1_1SpeculativeAllocator.html#a67d2e20243fbe5255950de571a227b63',1,'hexcore::host::SpeculativeAllocator']]],
+  ['mispredicted_5f_22',['mispredicted_',['../classhexcore_1_1host_1_1SpeculativeAllocator.html#ab3e6b7927a759691ff4cbb7269bacc18',1,'hexcore::host::SpeculativeAllocator']]],
+  ['misses_5f_23',['misses_',['../classhexcore_1_1host_1_1MetricsCollector.html#aa1de33ae103662156c8f2ad4cdc850c9',1,'hexcore::host::MetricsCollector']]],
+  ['multiple_20rounds_20see_20tt_20adversarial_5ftesting_5freport_20md_20tt_24',['Adversarial stress testing (multiple rounds, see &lt;tt&gt;ADVERSARIAL_TESTING_REPORT.md&lt;/tt&gt;)',['../index.html#autotoc_md6',1,'']]]
+];

@@ -1,0 +1,11 @@
+<map id="hexcore::host::SpeculativeAllocator&lt; RingCapacity &gt;" name="hexcore::host::SpeculativeAllocator&lt; RingCapacity &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="701,63,897,103"/>
+<area shape="rect" id="Node000002" href="$classhexcore_1_1host_1_1PagedKVCache.html" title="CPU&#45;side block allocator for HexCore&#39;s paged KV&#45;cache." alt="" coords="364,29,579,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="586,54,701,68,701,74,586,59"/>
+<area shape="rect" id="Node000003" href="$structhexcore_1_1host_1_1KVCacheConfig.html" title="Full configuration for one HexCore KV&#45;cache instance." alt="" coords="9,5,226,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,24,364,32,363,37,240,29"/>
+<area shape="rect" id="Node000004" href="$classhexcore_1_1host_1_1MetricsCollector.html" title="Thread&#45;safe, allocation&#45;free&#45;after&#45;construction metrics collector for PagedKVCache (cache hit rate,..." alt="" coords="5,55,229,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="243,56,363,47,364,52,243,61"/>
+<area shape="rect" id="Node000005" href="$classhexcore_1_1host_1_1LockFreeRingBuffer.html" title=" " alt="" coords="339,79,604,133"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="618,97,677,93,701,91,701,96,678,98,618,102"/>
+</map>

@@ -1,0 +1,4 @@
+
+FP16  batch=32  seqlen=512     avg 2.1143 ms/decode-step
+INT4  batch=32  seqlen=512     avg 1.2713 ms/decode-step
+CUDA error at /content/hexcore_phase22/benchmarks/cuda/bench_paged_attention.cu:76: out of memory

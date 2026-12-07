@@ -1,0 +1,64 @@
+
+=== 1. Asosiy test + tezlik jadvali (bench YOQILGAN)  [exit=0] ===
+Device: Tesla T4 (sm_75), 40 SMs
+[FP16]
+  decode  FP16 max|err| = 4.748e-04
+  prefill FP16 max|err| = 4.827e-04
+  guard   -1 block sentinel: max|err| vs 48-token truncation = 2.429e-04
+  guard   first block -1 -> zero output: yes
+  guard   over-long token count clamped to 112: max|err| = 1.928e-04
+[INT4]
+  decode  INT4 max|err| = 9.649e-04
+  prefill INT4 max|err| = 9.594e-04
+[INT2]
+  decode  INT2 max|err| = 9.749e-04
+  prefill INT2 max|err| = 9.677e-04
+[bench]
+  bench   batch=1 ctx=8192 kv_heads=8: 5649.4 us/launch, 5.9 GB/s effective KV read
+  bench   batch=8 ctx=8192 kv_heads=8: 6344.9 us/launch, 42.3 GB/s effective KV read
+  (T4 peak DRAM bandwidth is ~320 GB/s; far below that at batch=1 confirms under-occupancy)
+
+OK: 21 checks, 0 failures
+
+
+=== 2. compute-sanitizer memcheck (xotira xatolari)  [exit=0] ===
+========= COMPUTE-SANITIZER
+Device: Tesla T4 (sm_75), 40 SMs
+[FP16]
+  decode  FP16 max|err| = 4.748e-04
+  prefill FP16 max|err| = 4.827e-04
+  guard   -1 block sentinel: max|err| vs 48-token truncation = 2.429e-04
+  guard   first block -1 -> zero output: yes
+  guard   over-long token count clamped to 112: max|err| = 1.928e-04
+[INT4]
+  decode  INT4 max|err| = 9.649e-04
+  prefill INT4 max|err| = 9.594e-04
+[INT2]
+  decode  INT2 max|err| = 9.749e-04
+  prefill INT2 max|err| = 9.677e-04
+[bench] skipped (HEXCORE_SKIP_BENCH set)
+
+OK: 21 checks, 0 failures
+========= ERROR SUMMARY: 0 errors
+
+
+=== 3. compute-sanitizer racecheck (shared-memory poyga)  [exit=0] ===
+========= COMPUTE-SANITIZER
+Device: Tesla T4 (sm_75), 40 SMs
+[FP16]
+  decode  FP16 max|err| = 4.748e-04
+  prefill FP16 max|err| = 4.827e-04
+  guard   -1 block sentinel: max|err| vs 48-token truncation = 2.429e-04
+  guard   first block -1 -> zero output: yes
+  guard   over-long token count clamped to 112: max|err| = 1.928e-04
+[INT4]
+  decode  INT4 max|err| = 9.649e-04
+  prefill INT4 max|err| = 9.594e-04
+[INT2]
+  decode  INT2 max|err| = 9.749e-04
+  prefill INT2 max|err| = 9.677e-04
+[bench] skipped (HEXCORE_SKIP_BENCH set)
+
+OK: 21 checks, 0 failures
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+

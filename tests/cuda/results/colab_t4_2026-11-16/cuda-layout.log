@@ -1,0 +1,9 @@
+
+OK [FP16 head_dim=64]: 128 bytes/token-vector (GPU/CPU agree)
+OK [FP16 head_dim=128]: 256 bytes/token-vector (GPU/CPU agree)
+OK [INT4 head_dim=64 group=32]: 48 bytes/token-vector (GPU/CPU agree)
+OK [INT4 head_dim=128 group=32]: 96 bytes/token-vector (GPU/CPU agree)
+OK [INT4 head_dim=128 group=16]: 128 bytes/token-vector (GPU/CPU agree)
+OK [INT2 head_dim=128 group=32]: 64 bytes/token-vector (GPU/CPU agree)
+
+All 6 configs agree between GPU and CPU layout math.

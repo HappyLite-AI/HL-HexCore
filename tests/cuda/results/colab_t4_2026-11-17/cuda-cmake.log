@@ -1,0 +1,117 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version "13.0.88")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (3.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/hexcore_fc_cmake_cuda
+
+cmem[2]
+ptxas info    : Compile time = 78.072 ms
+ptxas info    : Compiling entry function '__nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613319decode_kernel_splitILNS0_11KVPrecisionE2EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613319decode_kernel_splitILNS0_11KVPrecisionE2EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 138.420 ms
+ptxas info    : Compiling entry function '__nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613319decode_kernel_splitILNS0_11KVPrecisionE1EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613319decode_kernel_splitILNS0_11KVPrecisionE1EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 124.347 ms
+ptxas info    : Compiling entry function '__nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613319decode_kernel_splitILNS0_11KVPrecisionE0EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613319decode_kernel_splitILNS0_11KVPrecisionE0EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 114.699 ms
+ptxas info    : Compiling entry function '__nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613326decode_split_reduce_kernelEPKfS3_P6__halfPKiiii' for 'sm_75'
+ptxas info    : Function properties for __nv_static_52__01304613_25_paged_attention_kernel_cu_1156d61b_6133__ZN7hexcore4cuda63_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_613326decode_split_reduce_kernelEPKfS3_P6__halfPKiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 22.414 ms
+
+24 Test #13: host_extreme_boundary_attacks .....   Passed    0.00 sec
+      Start 14: host_extreme_concurrency_stress
+14/24 Test #14: host_extreme_concurrency_stress ...   Passed    0.29 sec
+      Start 15: host_prometheus_exporter
+15/24 Test #15: host_prometheus_exporter ..........   Passed    0.00 sec
+      Start 16: host_prometheus_hardening
+16/24 Test #16: host_prometheus_hardening .........   Passed    3.03 sec
+      Start 17: host_overflow_regression
+17/24 Test #17: host_overflow_regression ..........   Passed    0.00 sec
+      Start 18: host_adversarial_boundaries
+18/24 Test #18: host_adversarial_boundaries .......   Passed    0.00 sec
+      Start 19: host_fuzz_paged_kv_cache
+19/24 Test #19: host_fuzz_paged_kv_cache ..........   Passed    8.71 sec
+      Start 20: host_concurrent_misuse
+20/24 Test #20: host_concurrent_misuse ............   Passed    0.00 sec
+      Start 21: host_speculative_prefetch_tsan
+Could not find executable /tmp/hexcore_fc_cmake_cuda/test_speculative_prefetch_tsan
+Looked in the following places:
+/tmp/hexcore_fc_cmake_cuda/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Release/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Release/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Debug/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Debug/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/MinSizeRel/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/MinSizeRel/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/RelWithDebInfo/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/RelWithDebInfo/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Deployment/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Deployment/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Development/test_speculative_prefetch_tsan
+/tmp/hexcore_fc_cmake_cuda/Development/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Release/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Release/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Debug/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Debug/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/MinSizeRel/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/MinSizeRel/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/RelWithDebInfo/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/RelWithDebInfo/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Deployment/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Deployment/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Development/test_speculative_prefetch_tsan
+tmp/hexcore_fc_cmake_cuda/Development/test_speculative_prefetch_tsan
+21/24 Test #21: host_speculative_prefetch_tsan ....***Not Run   0.00 sec
+      Start 22: phase_2_2_correctness
+22/24 Test #22: phase_2_2_correctness .............***Failed    0.32 sec
+Running on: Tesla T4 (sm_75)
+
+[PASS] decode_fp16 -- max_err=0.000298
+[PASS] decode_int4 -- max_err=0.000461
+[PASS] prefill_chunk_fp16_causal -- max_err=0.000281
+[PASS] prefill_chunk_int4_causal -- max_err=0.000489
+[PASS] interleave_prefill_then_decode_same_stream_no_sync -- max_err=0.000494
+[FAIL] tma_descriptor_prep_no_crash -- status=invalid argument
+
+1 test(s) failed.
+
+      Start 23: cuda_host_layout_cross_check
+23/24 Test #23: cuda_host_layout_cross_check ......   Passed    0.00 sec
+      Start 24: cuda_attention_numerics
+24/24 Test #24: cuda_attention_numerics ...........   Passed    2.97 sec
+
+92% tests passed, 2 tests failed out of 24
+
+Total Test time (real) =  15.41 sec
+
+The following tests FAILED:
+	 21 - host_speculative_prefetch_tsan (Not Run)
+	 22 - phase_2_2_correctness (Failed)
+Unable to find executable: /tmp/hexcore_fc_cmake_cuda/test_speculative_prefetch_tsan
+Errors while running CTest

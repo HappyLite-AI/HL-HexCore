@@ -1,0 +1,19 @@
+
+==============================================================================
+HEXCORE FULL CHECK
+==============================================================================
+PASS  host-asan            97s  19 tests run under ASan+UBSan, 2 compile-checked
+PASS  host-racy-plain       4s  demos exit 0 in a normal build
+FAIL  host-tsan            10s  test_speculative_prefetch: exit 66, race reported=False; test_extreme_concurrency_stress: exit 66, race reported=False; test_prometheus_exporter: exit 66, race reported=False; test_prometheus_hardening: exit 66, race reported=False (+1 more)
+PASS  host-clang           36s  all host tests clean under clang++ -Werror -pedantic
+FAIL  cmake-host           83s  ctest exit 8
+PASS  python-host          39s  13 passed, 4 skipped in 6.70s
+PASS  cuda-numerics        17s  Tesla T4 sm_75: OK: 85 checks, 0 failures
+PASS  cuda-memcheck         1s  ERROR SUMMARY: 0 errors
+PASS  cuda-racecheck       39s  RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+PASS  cuda-layout           9s  All 6 configs agree between GPU and CPU layout math.
+FAIL  cuda-cmake           68s  cmake --build /tmp/hexcore_fc_cmake_cuda: exit 2
+FAIL  cuda-bench            0s  required but unavailable: run the cuda-cmake stage first (it builds bench_paged_attention)
+FAIL  torch-ext            82s  pytest exit 1
+------------------------------------------------------------------------------
+8 passed, 5 failed, 0 skipped (SKIP = NOT verified)

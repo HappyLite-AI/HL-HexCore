@@ -1,0 +1,106 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version "13.0.88")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (2.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/hexcore_fc_cmake_cuda
+
+fo    : Compile time = 89.113 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303319decode_kernel_splitILNS0_11KVPrecisionE2EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303319decode_kernel_splitILNS0_11KVPrecisionE2EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 142.512 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303319decode_kernel_splitILNS0_11KVPrecisionE1EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303319decode_kernel_splitILNS0_11KVPrecisionE1EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 154.329 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303319decode_kernel_splitILNS0_11KVPrecisionE0EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303319decode_kernel_splitILNS0_11KVPrecisionE0EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 207.938 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303326decode_split_reduce_kernelEPKfS3_P6__halfPKiiii' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_23033__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_2303326decode_split_reduce_kernelEPKfS3_P6__halfPKiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 35.932 ms
+
+[ 50%] Building CXX object CMakeFiles/test_speculative_prefetch_tsan.dir/tests/host/test_speculative_prefetch.cpp.o
+[100%] Linking CXX executable test_speculative_prefetch_tsan
+[100%] Built target test_speculative_prefetch_tsan
+
+Internal ctest changing into directory: /tmp/hexcore_fc_cmake_cuda
+Test project /tmp/hexcore_fc_cmake_cuda
+      Start  1: host_layout_consistency
+ 1/27 Test  #1: host_layout_consistency ...........   Passed    0.00 sec
+      Start  2: host_paged_kv_cache
+ 2/27 Test  #2: host_paged_kv_cache ...............   Passed    0.00 sec
+      Start  3: host_metrics
+ 3/27 Test  #3: host_metrics ......................   Passed    0.00 sec
+      Start  4: host_exceptions_and_metrics
+ 4/27 Test  #4: host_exceptions_and_metrics .......   Passed    0.00 sec
+      Start  5: host_speculative_prefetch
+ 5/27 Test  #5: host_speculative_prefetch .........   Passed    0.02 sec
+      Start  6: host_fault_tolerance
+ 6/27 Test  #6: host_fault_tolerance ..............   Passed    0.00 sec
+      Start  7: host_abi_stability
+ 7/27 Test  #7: host_abi_stability ................   Passed    0.00 sec
+      Start  8: host_admission_watermark
+ 8/27 Test  #8: host_admission_watermark ..........   Passed    0.00 sec
+      Start  9: host_copy_on_write
+ 9/27 Test  #9: host_copy_on_write ................   Passed    0.00 sec
+      Start 10: host_lru_eviction
+10/27 Test #10: host_lru_eviction .................   Passed    0.00 sec
+      Start 11: host_memory_safety_preflight
+11/27 Test #11: host_memory_safety_preflight ......   Passed    0.00 sec
+      Start 12: host_combinatorial_stress
+12/27 Test #12: host_combinatorial_stress .........   Passed    0.02 sec
+      Start 13: host_extreme_boundary_attacks
+13/27 Test #13: host_extreme_boundary_attacks .....   Passed    0.00 sec
+      Start 14: host_extreme_concurrency_stress
+14/27 Test #14: host_extreme_concurrency_stress ...   Passed    0.31 sec
+      Start 15: host_prometheus_exporter
+15/27 Test #15: host_prometheus_exporter ..........   Passed    0.00 sec
+      Start 16: host_prometheus_hardening
+16/27 Test #16: host_prometheus_hardening .........   Passed    4.09 sec
+      Start 17: host_overflow_regression
+17/27 Test #17: host_overflow_regression ..........   Passed    0.00 sec
+      Start 18: host_adversarial_boundaries
+18/27 Test #18: host_adversarial_boundaries .......   Passed    0.00 sec
+      Start 19: host_fuzz_paged_kv_cache
+19/27 Test #19: host_fuzz_paged_kv_cache ..........   Passed    9.48 sec
+      Start 20: host_concurrent_misuse
+20/27 Test #20: host_concurrent_misuse ............   Passed    0.00 sec
+      Start 21: host_speculative_prefetch_tsan
+21/27 Test #21: host_speculative_prefetch_tsan ....   Passed    1.74 sec
+      Start 22: phase_2_2_correctness
+22/27 Test #22: phase_2_2_correctness .............   Passed    0.31 sec
+      Start 23: cuda_host_layout_cross_check
+23/27 Test #23: cuda_host_layout_cross_check ......   Passed    0.00 sec
+      Start 24: cuda_attention_numerics
+24/27 Test #24: cuda_attention_numerics ...........   Passed    3.14 sec
+      Start 25: cuda_quantize_roundtrip
+25/27 Test #25: cuda_quantize_roundtrip ...........   Passed    1.19 sec
+      Start 26: cuda_attention_fuzz
+26/27 Test #26: cuda_attention_fuzz ...............   Passed   10.44 sec
+      Start 27: cuda_attention_stress
+27/27 Test #27: cuda_attention_stress .............   Passed   19.66 sec
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) =  50.47 sec

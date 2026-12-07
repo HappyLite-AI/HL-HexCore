@@ -1,0 +1,21 @@
+[ok] test_abi_stability
+[ok] test_admission_watermark
+[ok] test_adversarial_boundaries
+[ok] test_combinatorial_stress
+[ok] test_concurrent_misuse
+[ok] test_copy_on_write
+[ok] test_exceptions_and_metrics
+[ok] test_extreme_boundary_attacks
+[ok] test_extreme_concurrency_stress
+[ok] test_fault_tolerance
+[ok] test_fuzz_paged_kv_cache
+[ok] test_layout_consistency
+[ok] test_lru_eviction
+[ok] test_memory_safety_preflight
+[ok] test_metrics
+[ok] test_overflow_regression
+[ok] test_paged_kv_cache
+[ok] test_prometheus_exporter
+[ok] test_prometheus_hardening
+[ok] test_speculative_prefetch
+[ok] test_adversarial_contract_violation (compile only)

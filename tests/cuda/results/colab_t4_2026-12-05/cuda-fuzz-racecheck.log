@@ -1,0 +1,6 @@
+========= COMPUTE-SANITIZER
+Device: Tesla T4 (sm_75), 40 SMs, 64 KB opt-in shared memory
+20 random case(s) run, 0 failed (seed 3, 19.3 s)
+
+OK: 131 checks, 0 failures
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

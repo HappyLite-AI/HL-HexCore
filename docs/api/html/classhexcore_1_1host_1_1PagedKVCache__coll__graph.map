@@ -1,0 +1,7 @@
+<map id="hexcore::host::PagedKVCache" name="hexcore::host::PagedKVCache">
+<area shape="rect" id="Node000001" title="CPU&#45;side block allocator for HexCore&#39;s paged KV&#45;cache." alt="" coords="129,93,344,119"/>
+<area shape="rect" id="Node000002" href="$structhexcore_1_1host_1_1KVCacheConfig.html" title="Full configuration for one HexCore KV&#45;cache instance." alt="" coords="5,5,223,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,37,222,91,218,95,141,41"/>
+<area shape="rect" id="Node000003" href="$classhexcore_1_1host_1_1MetricsCollector.html" title="Thread&#45;safe, allocation&#45;free&#45;after&#45;construction metrics collector for PagedKVCache (cache hit rate,..." alt="" coords="247,5,471,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="333,41,255,95,252,91,330,37"/>
+</map>

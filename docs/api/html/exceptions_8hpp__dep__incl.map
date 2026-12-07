@@ -1,0 +1,11 @@
+<map id="include/hexcore/host/exceptions.hpp" name="include/hexcore/host/exceptions.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="105,5,263,45"/>
+<area shape="rect" id="Node000002" href="$fault__tolerance_8hpp.html" title=" " alt="" coords="5,181,163,221"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,55,110,72,93,95,85,116,81,139,83,181,78,181,76,139,80,115,88,92,107,69,130,50"/>
+<area shape="rect" id="Node000003" href="$paged__kv__cache_8hpp.html" title=" " alt="" coords="103,93,265,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,59,187,93,181,93,181,59"/>
+<area shape="rect" id="Node000004" href="$speculative__prefetch_8hpp.html" title=" " alt="" coords="197,181,387,221"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="237,51,260,69,280,92,290,115,295,139,296,181,291,181,289,139,284,116,275,95,257,73,234,55"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="153,144,108,183,104,179,150,140"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="220,140,270,179,266,183,217,144"/>
+</map>

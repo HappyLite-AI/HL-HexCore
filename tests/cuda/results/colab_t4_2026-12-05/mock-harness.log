@@ -1,0 +1,15 @@
+[clean mock] exit 0: OK: 792 checks, 0 failures
+[clean mock --stress] exit 0: OK: 383 checks, 0 failures
+[quantizer test, clean mock] exit 0
+[quantizer test, injected bug 6] FAILED as it should
+[quantizer test, injected bug 10] FAILED as it should
+[quantizer test, injected bug 11] FAILED as it should
+[injected bug 1] harness FAILED as it should
+[injected bug 2] harness FAILED as it should
+[injected bug 3] harness FAILED as it should
+[injected bug 4] harness FAILED as it should
+[injected bug 5] harness FAILED as it should
+[injected bug 6] harness FAILED as it should
+[injected bug 7] harness FAILED as it should
+[injected bug 8] harness FAILED as it should
+[injected bug 9] harness FAILED as it should

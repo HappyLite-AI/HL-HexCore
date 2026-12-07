@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['before_20assuming_20version_20numbers_20mean_20what_20they_20usually_20mean_0',['The CUDA carve-out (read this before assuming version numbers mean what they usually mean)',['../md_VERSIONING.html#autotoc_md46',1,'']]],
+  ['before_20production_20use_1',['4. Recommended follow-up before production use',['../md_SECURITY.html#autotoc_md41',1,'']]],
+  ['before_20sizing_20tt_20num_5fphys_5fblocks_20tt_2',['⚠️ The OOM-killer danger zone (read this before sizing &lt;tt&gt;num_phys_blocks&lt;/tt&gt;)',['../index.html#autotoc_md5',1,'']]],
+  ['before_20using_20it_3',['Status: research/prototype. Not production-ready. Read this before using it.',['../index.html#autotoc_md1',1,'']]],
+  ['begin_5fsequence_4',['begin_sequence',['../classhexcore_1_1host_1_1PagedKVCache.html#a133be67ec408f1c013c52e04b4f079b0',1,'hexcore::host::PagedKVCache']]],
+  ['bill_20of_20materials_5',['SBOM (Software Bill of Materials)',['../md_SECURITY.html#autotoc_md38',1,'']]],
+  ['bind_5faddress_5f_6',['bind_address_',['../classhexcore_1_1host_1_1PrometheusExporter.html#a5bf24d0181d9d360d050fbe8c070fbc9',1,'hexcore::host::PrometheusExporter']]],
+  ['bits_5ffor_5fprecision_7',['bits_for_precision',['../namespacehexcore_1_1host.html#af5b3478f15a942a2dedce6003e330580',1,'hexcore::host']]],
+  ['block_5feviction_5fcount_8',['block_eviction_count',['../classhexcore_1_1host_1_1MetricsCollector.html#afa58c657e2d7dd2fbf8d8ce1166709be',1,'hexcore::host::MetricsCollector']]],
+  ['block_5fid_9',['block_id',['../structhexcore_1_1host_1_1SpeculativeReservation.html#a610b21d7ea80ebd2cf75a8646e860616',1,'hexcore::host::SpeculativeReservation']]],
+  ['block_5fids_10',['block_ids',['../structhexcore_1_1host_1_1DeviceBlockTable.html#a685fe034f6116bccd6ee2f45e8c3bf59',1,'hexcore::host::DeviceBlockTable']]],
+  ['block_5fsize_11',['block_size',['../structhexcore_1_1host_1_1KVCacheConfig.html#a7c12484cf1b8096bf1c956479219e14d',1,'hexcore::host::KVCacheConfig']]],
+  ['blockhealth_12',['BlockHealth',['../namespacehexcore_1_1host.html#ae374999d8f63df31b567255b1da35fd7',1,'hexcore::host']]],
+  ['blockid_13',['BlockId',['../namespacehexcore_1_1host.html#ae42a0a2dbbcc645d81879ac281d6175c',1,'hexcore::host']]],
+  ['blocks_5ffor_14',['blocks_for',['../classhexcore_1_1host_1_1PagedKVCache.html#a5ba464dd7d1fc26b4235f003f0b95531',1,'hexcore::host::PagedKVCache']]],
+  ['breaking_20major_20or_20a_20flagged_200_20x_20jump_15',['What counts as breaking (MAJOR, or a flagged 0.x jump)',['../md_VERSIONING.html#autotoc_md43',1,'']]],
+  ['buffer_5f_16',['buffer_',['../classhexcore_1_1host_1_1LockFreeRingBuffer.html#a6d5167ead5af4afb58ef3a444b94cd98',1,'hexcore::host::LockFreeRingBuffer']]],
+  ['building_17',['Building',['../index.html#autotoc_md11',1,'']]],
+  ['built_20run_20and_20passing_18',['What&apos;s real (built, run, and passing)',['../index.html#autotoc_md2',1,'']]],
+  ['by_20the_20first_20full_20colab_20run_19',['Fixed (found by the first full Colab run)',['../md_CHANGELOG.html#autotoc_md24',1,'']]],
+  ['by_20the_20second_20colab_20run_3a_2011_2013_20stages_20passed_20',['Fixed (found by the second Colab run: 11/13 stages passed)',['../md_CHANGELOG.html#autotoc_md23',1,'']]],
+  ['bytes_5fper_5fblock_21',['bytes_per_block',['../structhexcore_1_1host_1_1KVCacheConfig.html#ab2d33fc77b3a4216f09927654e31e196',1,'hexcore::host::KVCacheConfig']]],
+  ['bytes_5fper_5ftoken_5fvector_22',['bytes_per_token_vector',['../namespacehexcore_1_1host.html#a5c1d9496057b08741e1de0c6204230c9',1,'hexcore::host::bytes_per_token_vector()'],['../structhexcore_1_1host_1_1KVCacheConfig.html#a855f3673df941b31c14226c95f9e8aa4',1,'hexcore::host::KVCacheConfig::bytes_per_token_vector()']]]
+];

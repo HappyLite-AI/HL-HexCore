@@ -1,0 +1,5 @@
+[ok] test_speculative_prefetch: exit 0, races=no
+[ok] test_extreme_concurrency_stress: exit 0, races=no
+[ok] test_prometheus_exporter: exit 0, races=no
+[ok] test_prometheus_hardening: exit 0, races=no
+[ok] test_concurrent_misuse: race detected (expected)

@@ -1,0 +1,9 @@
+
+FP16  batch=32  seqlen=512     avg 2.6139 ms/launch (one layer)  25.7 GB/s effective KV read
+INT4  batch=32  seqlen=512     avg 1.2471 ms/launch (one layer)  20.2 GB/s effective KV read
+FP16  batch=32  seqlen=2048    avg 5.2522 ms/launch (one layer)  51.1 GB/s effective KV read
+INT4  batch=32  seqlen=2048    avg 5.0594 ms/launch (one layer)  19.9 GB/s effective KV read
+FP16  batch=128 seqlen=2048    SKIPPED: needs a 34.4 GB KV arena, only 15.5 GB free of 15.6 GB on this GPU
+INT4  batch=128 seqlen=2048    SKIPPED: needs a 12.9 GB KV arena, only 15.5 GB free of 15.6 GB on this GPU
+
+4 config(s) ran, 2 skipped (not enough GPU memory)

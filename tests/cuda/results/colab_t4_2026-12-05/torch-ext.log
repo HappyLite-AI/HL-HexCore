@@ -1,0 +1,14 @@
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /content/hexcore_phase22
+configfile: pyproject.toml
+plugins: langsmith-0.16.1, anyio-4.16.0, typeguard-4.6.1, platformdirs-4.14.8
+collecting ... collected 4 items
+
+../content/hexcore_phase22/tests/python/test_torch_ext_cuda.py::test_fp16_decode_matches_reference PASSED [ 25%]
+../content/hexcore_phase22/tests/python/test_torch_ext_cuda.py::test_seq_indices_permutation PASSED [ 50%]
+../content/hexcore_phase22/tests/python/test_torch_ext_cuda.py::test_subset_of_sequences_leaves_other_rows_untouched PASSED [ 75%]
+../content/hexcore_phase22/tests/python/test_torch_ext_cuda.py::test_rejects_bad_inputs PASSED [100%]
+
+============================== 4 passed in 2.90s ===============================

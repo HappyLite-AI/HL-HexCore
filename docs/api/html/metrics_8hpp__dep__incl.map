@@ -1,0 +1,12 @@
+<map id="include/hexcore/host/metrics.hpp" name="include/hexcore/host/metrics.hpp">
+<area shape="rect" id="Node000001" title="Lightweight, header&#45;only, allocation&#45;free&#45;after&#45;construction metrics collector for hexcore::host::Pag..." alt="" coords="124,5,281,45"/>
+<area shape="rect" id="Node000002" href="$fault__tolerance_8hpp.html" title=" " alt="" coords="5,181,163,221"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="154,55,131,73,112,95,101,116,93,139,87,181,82,181,88,138,96,114,107,92,127,69,151,51"/>
+<area shape="rect" id="Node000003" href="$paged__kv__cache_8hpp.html" title=" " alt="" coords="121,93,284,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,59,205,93,200,93,200,59"/>
+<area shape="rect" id="Node000005" href="$prometheus__exporter_8hpp.html" title="Exposes a hexcore::host::MetricsCollector over HTTP in Prometheus text exposition format." alt="" coords="309,93,502,133"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="261,48,362,91,360,96,258,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="167,144,112,183,109,179,164,139"/>
+<area shape="rect" id="Node000004" href="$speculative__prefetch_8hpp.html" title=" " alt="" coords="187,181,378,221"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="232,142,267,179,263,183,228,145"/>
+</map>

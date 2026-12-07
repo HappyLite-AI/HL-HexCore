@@ -1,0 +1,4 @@
+Device: Tesla T4 (sm_75), 40 SMs, 64 KB opt-in shared memory
+400 random case(s) run, 0 failed (seed 1, 254.8 s)
+
+OK: 2640 checks, 0 failures

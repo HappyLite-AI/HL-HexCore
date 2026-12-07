@@ -1,0 +1,9 @@
+<map id="hexcore::host::HexcoreException" name="hexcore::host::HexcoreException">
+<area shape="rect" id="Node000001" title="Base for every exception HexCore throws deliberately (as opposed to e.g." alt="" coords="129,79,365,104"/>
+<area shape="rect" id="Node000003" href="$classhexcore_1_1host_1_1HexcoreInvalidBlockException.html" title="Thrown when a BlockId is out of range, refers to a block that isn&#39;t currently allocated to anyone,..." alt="" coords="5,152,221,192"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,113,147,154,144,150,214,109"/>
+<area shape="rect" id="Node000004" href="$classhexcore_1_1host_1_1HexcoreOOMException.html" title="Thrown when an operation needs more physical KV&#45;cache blocks than are currently free." alt="" coords="246,159,514,185"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="279,109,362,157,359,161,277,113"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="177,5,316,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="249,44,249,79,244,79,244,44"/>
+</map>

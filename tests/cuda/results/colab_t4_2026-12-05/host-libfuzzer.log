@@ -1,0 +1,27 @@
+toDict-CopyPart-EraseBytes- DE: "\000:"-
+#1017670	REDUCE cov: 664 ft: 4019 corp: 328/22Kb lim: 512 exec/s: 5749 rss: 516Mb L: 157/497 MS: 2 ChangeASCIIInt-EraseBytes-
+#1019017	REDUCE cov: 664 ft: 4019 corp: 328/22Kb lim: 512 exec/s: 5757 rss: 516Mb L: 412/497 MS: 2 CrossOver-EraseBytes-
+#1019489	REDUCE cov: 664 ft: 4019 corp: 328/22Kb lim: 512 exec/s: 5759 rss: 516Mb L: 104/497 MS: 2 PersAutoDict-EraseBytes- DE: "\377\001"-
+#1021290	REDUCE cov: 664 ft: 4019 corp: 328/22Kb lim: 512 exec/s: 5737 rss: 516Mb L: 408/497 MS: 1 EraseBytes-
+#1025781	REDUCE cov: 664 ft: 4019 corp: 328/22Kb lim: 512 exec/s: 5730 rss: 516Mb L: 238/497 MS: 1 EraseBytes-
+#1027738	REDUCE cov: 664 ft: 4019 corp: 328/22Kb lim: 512 exec/s: 5741 rss: 516Mb L: 228/497 MS: 2 EraseBytes-PersAutoDict- DE: "6\000"-
+#1033333	DONE   cov: 664 ft: 4019 corp: 328/22Kb lim: 512 exec/s: 5709 rss: 516Mb
+###### Recommended dictionary. ######
+"\377\377\377\377" # Uses: 12450
+"\001\015" # Uses: 10487
+"\377\377P \000\022RE" # Uses: 9606
+"6\000" # Uses: 9094
+"\000\016" # Uses: 8146
+"\377\001" # Uses: 6237
+"\000\233\237\000\020Q\000\000" # Uses: 5704
+"4\000\000\000\000\000\000\000" # Uses: 5106
+"\001@" # Uses: 4525
+"\000:" # Uses: 4437
+"\016\000" # Uses: 4243
+"\377\377\377\377\377\377\000\253" # Uses: 3159
+"\001\000\000\000\000\000\000\000" # Uses: 3169
+"\377/" # Uses: 2096
+"\000\000\000\000\000\000\001\003" # Uses: 1642
+"\377\377\3772" # Uses: 1570
+###### End of recommended dictionary. ######
+Done 1033333 runs in 181 second(s)

@@ -1,0 +1,29 @@
+
+==============================================================================
+HEXCORE FULL CHECK
+==============================================================================
+PASS  host-asan                99s  20 tests run under ASan+UBSan, 1 compile-checked
+PASS  host-racy-plain           5s  demos exit 0 in a normal build
+PASS  host-tsan                25s  4 race-free + 1 deliberate race detected
+PASS  host-clang               36s  all host tests clean under clang++ -Werror -pedantic
+FAIL  cmake-host               70s  ctest exit 8
+PASS  python-host              11s  17 passed in 1.94s
+SKIP  mock-harness              5s  could not build the harness against the CPU mock with these CUDA headers (see log); the harness is NOT verified on this machine
+PASS  host-flaky-hunt         445s  15 repetitions each under TSan and ASan
+PASS  host-fuzz-deep          732s  3 seeds x 200,000 ops (-O2) + 100,000 ops under ASan+UBSan
+PASS  host-libfuzzer          187s  1061079 executions in 181 s, no crash
+PASS  host-valgrind            37s  12 tests: 0 errors, 0 leaks
+PASS  cuda-numerics             4s  Tesla T4 sm_75: OK: 85 checks, 0 failures
+PASS  cuda-memcheck             1s  ERROR SUMMARY: 0 errors
+PASS  cuda-racecheck           40s  RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+PASS  cuda-layout               9s  All 6 configs agree between GPU and CPU layout math.
+FAIL  cuda-cmake              137s  ctest exit 8
+PASS  cuda-bench               10s  ran (timings are informational; read the log)
+PASS  torch-ext                16s  4 passed in 2.20s ===============================
+FAIL  cuda-fuzz                24s  exit 1
+FAIL  cuda-stress              18s  exit 1
+FAIL  cuda-fuzz-memcheck        2s  memcheck exit 1
+FAIL  cuda-fuzz-racecheck      24s  racecheck exit 1
+FAIL  cuda-soak                21s  exit 1
+------------------------------------------------------------------------------
+15 passed, 7 failed, 1 skipped (SKIP = NOT verified)

@@ -1,0 +1,54 @@
+ slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 520911 bad values; first: slot 0 head 0 K token 0 elem 1: input 22.843750 -> dequantised -65.687500 (allowed error 49.735125, group range [-65.687500,82.625000])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] huge-logits INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 520911 bad values; first: slot 0 head 0 K token 0 elem 1: input 22.843750 -> dequantised -65.687500 (allowed error 49.735125, group range [-65.687500,82.625000])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] huge-logits INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 520911 bad values; first: slot 0 head 0 K token 0 elem 1: input 22.843750 -> dequantised -65.687500 (allowed error 49.735125, group range [-65.687500,82.625000])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-keys INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 260645 bad values; first: slot 0 head 0 V token 0 elem 1: input 1.047852 -> dequantised -1.897461 (allowed error 1.772962, group range [-1.897461,3.386719])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-keys INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 260645 bad values; first: slot 0 head 0 V token 0 elem 1: input 1.047852 -> dequantised -1.897461 (allowed error 1.772962, group range [-1.897461,3.386719])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-keys INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 260645 bad values; first: slot 0 head 0 V token 0 elem 1: input 1.047852 -> dequantised -1.897461 (allowed error 1.772962, group range [-1.897461,3.386719])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 520810 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 520810 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 520810 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 519597 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 519597 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 519597 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 48686 bad values; first: slot 0 head 0 K token 8 elem 1: input -0.556641 -> dequantised -1.929688 (allowed error 1.267342, group range [-1.929688,1.846680])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 48686 bad values; first: slot 0 head 0 K token 8 elem 1: input -0.556641 -> dequantised -1.929688 (allowed error 1.267342, group range [-1.929688,1.846680])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 48686 bad values; first: slot 0 head 0 K token 8 elem 1: input -0.556641 -> dequantised -1.929688 (allowed error 1.267342, group range [-1.929688,1.846680])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+[stress] NaN blast radius: one NaN V vector must poison ONLY its own (sequence, KV head group)
+  ok   nan-isolation splits_req=1
+  ok   nan-isolation splits_req=0
+  ok   nan-isolation splits_req=8
+[stress] illegal parameters must be rejected with cudaErrorInvalidValue
+  ok   (all rejection checks done; failures, if any, are printed above)
+[stress] concurrent streams: 8 streams x 40 iterations on shared read-only KV state
+
+FAILED: 383 checks, 34 failures

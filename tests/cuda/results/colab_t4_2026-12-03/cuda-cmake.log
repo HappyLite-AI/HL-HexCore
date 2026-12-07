@@ -1,0 +1,92 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version "13.0.88")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (2.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/hexcore_fc_cmake_cuda
+
+o    : Compile time = 136.651 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968219decode_kernel_splitILNS0_11KVPrecisionE2EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968219decode_kernel_splitILNS0_11KVPrecisionE2EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 199.914 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968219decode_kernel_splitILNS0_11KVPrecisionE1EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968219decode_kernel_splitILNS0_11KVPrecisionE1EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 193.655 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968219decode_kernel_splitILNS0_11KVPrecisionE0EEEvNS0_26PagedAttentionDecodeParamsEPfS5_' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968219decode_kernel_splitILNS0_11KVPrecisionE0EEEvNS0_26PagedAttentionDecodeParamsEPfS5_
+    64 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 520 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 174.578 ms
+ptxas info    : Compiling entry function '__nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968226decode_split_reduce_kernelEPKfS3_P6__halfPKiiii' for 'sm_75'
+ptxas info    : Function properties for __nv_static_53__01304613_25_paged_attention_kernel_cu_1156d61b_19682__ZN7hexcore4cuda64_GLOBAL__N__01304613_25_paged_attention_kernel_cu_1156d61b_1968226decode_split_reduce_kernelEPKfS3_P6__halfPKiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 32.771 ms
+
+[ 50%] Building CXX object CMakeFiles/test_speculative_prefetch_tsan.dir/tests/host/test_speculative_prefetch.cpp.o
+[100%] Linking CXX executable test_speculative_prefetch_tsan
+[100%] Built target test_speculative_prefetch_tsan
+
+ bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 520810 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 520810 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 520810 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 519597 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 519597 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 519597 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.570801 -> dequantised -1.641602 (allowed error 1.244419, group range [-1.641602,2.066406])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+        quantiser round-trip: 48686 bad values; first: slot 0 head 0 K token 8 elem 1: input -0.556641 -> dequantised -1.929688 (allowed error 1.267342, group range [-1.929688,1.846680])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+        quantiser round-trip: 48686 bad values; first: slot 0 head 0 K token 8 elem 1: input -0.556641 -> dequantised -1.929688 (allowed error 1.267342, group range [-1.929688,1.846680])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+  FAIL [case -1] constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+        quantiser round-trip: 48686 bad values; first: slot 0 head 0 K token 8 elem 1: input -0.556641 -> dequantised -1.929688 (allowed error 1.267342, group range [-1.929688,1.846680])
+        reproduce: --seed 1 --only-case -1 --max-ctx 4096
+[stress] NaN blast radius: one NaN V vector must poison ONLY its own (sequence, KV head group)
+  ok   nan-isolation splits_req=1
+  ok   nan-isolation splits_req=0
+  ok   nan-isolation splits_req=8
+[stress] illegal parameters must be rejected with cudaErrorInvalidValue
+  ok   (all rejection checks done; failures, if any, are printed above)
+[stress] concurrent streams: 8 streams x 40 iterations on shared read-only KV state
+
+FAILED: 383 checks, 34 failures
+
+
+92% tests passed, 2 tests failed out of 26
+
+Total Test time (real) =  43.64 sec
+
+The following tests FAILED:
+	 25 - cuda_attention_fuzz (Failed)
+	 26 - cuda_attention_stress (Failed)
+Errors while running CTest

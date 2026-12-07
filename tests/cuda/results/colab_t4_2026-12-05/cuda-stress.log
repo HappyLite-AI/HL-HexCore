@@ -1,0 +1,66 @@
+Device: Tesla T4 (sm_75), 40 SMs, 64 KB opt-in shared memory
+[stress] large batch: 512 sequence slots
+  ok   batch512 FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=512 active=512 width=7 splits_req=0 lens=[41,90,21,8,95,77,85,30,...]
+  ok   batch512 INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=512 active=512 width=7 splits_req=0 lens=[41,90,21,8,95,77,85,30,...]
+  ok   batch512 INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=512 active=512 width=7 splits_req=0 lens=[41,90,21,8,95,77,85,30,...]
+[stress] long context: 65536 tokens (FP16), 32768 (INT4), 16384 (INT2)
+  ok   ctx64k FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=1 active=1 width=4096 splits_req=0 lens=[65536]
+  ok   ctx64k FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=1 active=1 width=4096 splits_req=128 lens=[65536]
+  ok   ctx64k FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=1 active=1 width=4096 splits_req=1 lens=[65536]
+  ok   ctx32k INT4(g32) bs=32 kv=2 qhpg=4 layers=2/L1 slots=1 active=1 width=1026 splits_req=0 lens=[32768]
+  ok   ctx16k INT2(g32) bs=64 kv=2 qhpg=4 layers=2/L1 slots=1 active=1 width=257 splits_req=0 lens=[16384]
+[stress] extreme / degenerate numerics
+  ok   huge-logits FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   huge-logits FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   huge-logits FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   zero-keys FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   zero-keys FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   zero-keys FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   zero-queries FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   zero-queries FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   zero-queries FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   large-values FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   large-values FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   large-values FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   constant-vectors FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   constant-vectors FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   constant-vectors FP16 bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   huge-logits INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   huge-logits INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   huge-logits INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   zero-keys INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   zero-keys INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   zero-keys INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   zero-queries INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   zero-queries INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   zero-queries INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   large-values INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   large-values INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   large-values INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   constant-vectors INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   constant-vectors INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   constant-vectors INT4(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   huge-logits INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   huge-logits INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   huge-logits INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   zero-keys INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   zero-keys INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   zero-keys INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   zero-queries INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   large-values INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+  ok   constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=1 lens=[300,1500,40]
+  ok   constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=0 lens=[300,1500,40]
+  ok   constant-vectors INT2(g32) bs=16 kv=2 qhpg=4 layers=2/L1 slots=3 active=3 width=94 splits_req=8 lens=[300,1500,40]
+[stress] NaN blast radius: one NaN V vector must poison ONLY its own (sequence, KV head group)
+  ok   nan-isolation splits_req=1
+  ok   nan-isolation splits_req=0
+  ok   nan-isolation splits_req=8
+[stress] illegal parameters must be rejected with cudaErrorInvalidValue
+  ok   (all rejection checks done; failures, if any, are printed above)
+[stress] concurrent streams: 8 streams x 40 iterations on shared read-only KV state
+
+OK: 383 checks, 0 failures

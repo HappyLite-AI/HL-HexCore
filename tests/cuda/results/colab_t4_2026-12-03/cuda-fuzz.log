@@ -1,0 +1,43 @@
+e 22] random INT4(g32) bs=32 kv=1 qhpg=1 layers=2/L1 slots=12 active=6 width=250 splits_req=0 lens=[351,5302,1011,161,54,18,0,2984,...]
+        quantiser round-trip: 2907554 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.140259 -> dequantised -1.867188 (allowed error 0.272448, group range [-1.867188,2.085938])
+        reproduce: --seed 1 --only-case 22 --max-ctx 8192
+  FAIL [case 26] random INT4(g4) bs=8 kv=4 qhpg=4 layers=2/L1 slots=2 active=2 width=490 splits_req=5 lens=[3915,73]
+        quantiser round-trip: 1475543 bad values; first: slot 0 head 0 K token 0 elem 1: input -0.668457 -> dequantised -1.295898 (allowed error 0.174880, group range [-1.295898,1.236328])
+        reproduce: --seed 1 --only-case 26 --max-ctx 8192
+  FAIL [case 29] random INT4(g4) bs=16 kv=1 qhpg=2 layers=3/L2 slots=9 active=7 width=397 splits_req=3 lens=[6,1750,6345,15,3516,31,20,3663,...]
+        quantiser round-trip: 1649096 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.084900 -> dequantised -0.036469 (allowed error 0.009334, group range [-0.036469,0.084900])
+        reproduce: --seed 1 --only-case 29 --max-ctx 8192
+  FAIL [case 30] random INT2(g2) bs=4 kv=1 qhpg=4 layers=3/L0 slots=1 active=1 width=3 splits_req=3 lens=[4]
+        quantiser round-trip: 223 bad values; first: slot 0 head 0 K token 0 elem 2: input -0.376953 -> dequantised 0.580078 (allowed error 0.321924, group range [-0.376953,0.580078])
+        reproduce: --seed 1 --only-case 30 --max-ctx 8192
+  FAIL [case 31] random INT4(g4) bs=4 kv=1 qhpg=8 layers=3/L0 slots=6 active=4 width=2019 splits_req=17 lens=[48,0,5,0,8065,24]
+        quantiser round-trip: 752074 bad values; first: slot 0 head 0 K token 0 elem 1: input 4.847656 -> dequantised -5.265625 (allowed error 0.695445, group range [-5.265625,4.847656])
+        reproduce: --seed 1 --only-case 31 --max-ctx 8192
+  FAIL [case 33] random INT4(g16) bs=32 kv=2 qhpg=1 layers=3/L2 slots=5 active=4 width=185 splits_req=1 lens=[5828,5506,0,97,0]
+        quantiser round-trip: 2661256 bad values; first: slot 0 head 0 K token 0 elem 1: input 5.109375 -> dequantised -6.195312 (allowed error 0.930146, group range [-6.195312,7.335938])
+        reproduce: --seed 1 --only-case 33 --max-ctx 8192
+  FAIL [case 34] random INT4(g4) bs=32 kv=8 qhpg=1 layers=3/L0 slots=3 active=1 width=191 splits_req=17 lens=[6092,14,27]
+        quantiser round-trip: 2940974 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.109436 -> dequantised -0.259033 (allowed error 0.070723, group range [-0.259033,0.756348])
+        reproduce: --seed 1 --only-case 34 --max-ctx 8192
+  FAIL [case 35] random INT2(g4) bs=32 kv=4 qhpg=1 layers=3/L1 slots=4 active=1 width=66 splits_req=2 lens=[2096,0,319,159]
+        quantiser round-trip: 1165997 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.261475 -> dequantised -4.742188 (allowed error 1.678895, group range [-4.742188,0.261475])
+        reproduce: --seed 1 --only-case 35 --max-ctx 8192
+  FAIL [case 37] random INT2(g16) bs=8 kv=2 qhpg=1 layers=3/L1 slots=4 active=3 width=851 splits_req=0 lens=[1174,4213,6796,4490]
+        quantiser round-trip: 2828919 bad values; first: slot 0 head 0 K token 1 elem 2: input 9.125000 -> dequantised -16.453125 (allowed error 8.578198, group range [-16.453125,9.125000])
+        reproduce: --seed 1 --only-case 37 --max-ctx 8192
+  FAIL [case 39] random INT2(g8) bs=4 kv=1 qhpg=2 layers=2/L1 slots=9 active=9 width=1850 splits_req=128 lens=[7396,3832,6866,3465,1,24,3,0,...]
+        quantiser round-trip: 3240084 bad values; first: slot 0 head 0 K token 0 elem 1: input 0.738770 -> dequantised -0.444824 (allowed error 0.466668, group range [-0.444824,0.943848])
+        reproduce: --seed 1 --only-case 39 --max-ctx 8192
+  FAIL [case 40] random INT4(g32) bs=64 kv=2 qhpg=2 layers=3/L0 slots=7 active=6 width=115 splits_req=2 lens=[7308,0,128,319,78,0,4781]
+        quantiser round-trip: 3059698 bad values; first: slot 0 head 0 K token 0 elem 1: input 1.173828 -> dequantised -1.854492 (allowed error 0.298265, group range [-1.854492,2.474609])
+        reproduce: --seed 1 --only-case 40 --max-ctx 8192
+  FAIL [case 41] random INT2(g2) bs=16 kv=4 qhpg=1 layers=2/L1 slots=8 active=8 width=175 splits_req=17 lens=[1356,2612,1453,12,24,0,24,2785]
+        quantiser round-trip: 1962926 bad values; first: slot 0 head 0 K token 0 elem 1: input 10.828125 -> dequantised -7.253906 (allowed error 6.064508, group range [-7.253906,10.828125])
+        reproduce: --seed 1 --only-case 41 --max-ctx 8192
+  FAIL [case 42] random INT4(g16) bs=8 kv=4 qhpg=16 layers=2/L0 slots=5 active=2 width=827 splits_req=2 lens=[6602,0,4652,15,0]
+        quantiser round-trip: 5246610 bad values; first: slot 0 head 0 K token 0 elem 1: input -1.698242 -> dequantised -5.542969 (allowed error 1.045216, group range [-5.542969,9.664062])
+        reproduce: --seed 1 --only-case 42 --max-ctx 8192
+too many failures, stopping
+43 random case(s) run, 26 failed (seed 1, 24.0 s)
+
+FAILED: 282 checks, 26 failures

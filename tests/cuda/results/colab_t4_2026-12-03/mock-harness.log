@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/cctDb8DF.o: in function `main':
+test_attention_fuzz.cu:(.text.startup+0x20e): undefined reference to `cudaGetDeviceProperties'
+collect2: error: ld returned 1 exit status

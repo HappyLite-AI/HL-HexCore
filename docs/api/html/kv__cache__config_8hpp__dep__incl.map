@@ -1,0 +1,9 @@
+<map id="include/hexcore/host/kv_cache_config.hpp" name="include/hexcore/host/kv_cache_config.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="102,5,263,45"/>
+<area shape="rect" id="Node000002" href="$paged__kv__cache_8hpp.html" title=" " alt="" coords="101,93,264,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,59,185,93,180,93,180,59"/>
+<area shape="rect" id="Node000003" href="$fault__tolerance_8hpp.html" title=" " alt="" coords="5,181,163,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="152,144,108,183,104,179,149,140"/>
+<area shape="rect" id="Node000004" href="$speculative__prefetch_8hpp.html" title=" " alt="" coords="187,181,378,221"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="217,140,262,179,259,183,213,144"/>
+</map>
