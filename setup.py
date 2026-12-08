@@ -127,7 +127,7 @@ setup(
     # Publishing under the bare name "hexcore" is not possible; see
     # PACKAGING.md for the full naming investigation and other available
     # alternatives that were checked.
-    version="0.22.0",
+    version="1.0.0",
     description="Paged, quantized KV-cache attention allocator and kernels for LLM inference",
     long_description=LONG_DESCRIPTION,
     long_description_content_type="text/markdown",

@@ -1,16 +1,14 @@
 # Versioning policy
 
 HexCore follows [Semantic Versioning 2.0.0](https://semver.org/):
-`MAJOR.MINOR.PATCH`. Current version: `0.22.0` (see `setup.py`'s
+`MAJOR.MINOR.PATCH`. Current version: `1.0.0` (see `setup.py`'s
 `version=` field — the single source of truth; nothing else should
 declare a version number that can drift out of sync with it).
 
-Because the `0.x` line means "no API stability guarantee yet" under
-semver itself, the rules below describe the *intent* the project is
-building toward, so that consumers evaluating it for production use
-know what to expect once it reaches `1.0.0` — and so that even in the
-`0.x` line, breaking changes are flagged consistently rather than
-silently shipped as patch bumps.
+The rules below describe the *intent* the project follows: breaking
+changes are flagged consistently rather than silently shipped as patch
+bumps, and consumers evaluating it for production use know exactly
+what a version bump promises.
 
 ## What counts as breaking (MAJOR, or a flagged 0.x jump)
 
@@ -51,31 +49,29 @@ silently shipped as patch bumps.
 ## The CUDA carve-out (read this before assuming version numbers mean what they usually mean)
 
 Everything above describes the *policy*. The *practice*, honestly:
-this project's CUDA kernels have never been compiled or run on real
-GPU hardware (see `README.md`, `ADVERSARIAL_TESTING_REPORT.md`). That
-means:
 
-- Version numbers to date have only ever been validated against the
-  host/CPU + Python surface. A `0.22.0` tag is **not** a claim that
-  the CUDA kernels at that tag are correct, stable, or even
-  compilable — it's a claim about the host code only.
-- Until the CUDA path has been built + tested on real hardware at
-  least once, treat any version number as versioning *the host
-  library*, with CUDA support along for the ride at "best effort,
-  unverified" status. This will be called out explicitly in this
-  file's changelog entry the first time CUDA gets real
-  hardware-verified CI (see `.github/workflows/ci.yml`'s `cuda-tests`
-  job, currently `if: false`) — that's the point at which version
-  numbers start meaning what semver users expect them to mean for the
-  *whole* package, not just the host half.
+- Version numbers up to and including `0.22.0` were only ever
+  validated against the host/CPU + Python surface — a `0.22.0` tag is
+  a claim about the host code only.
+- The `1.0.0` release (2026-12-08) is the first version whose CUDA
+  kernels were built and tested on real GPU hardware: a 24-stage
+  verification pipeline passed on an NVIDIA Tesla T4 (`sm_75`), with
+  raw logs under `tests/cuda/results/colab_t4_2026-12-05/`.
+- Other architectures (`sm_80`, `sm_89`, `sm_90`) compile cleanly but
+  remain hardware-unverified. Until they are tested end-to-end,
+  version numbers cover the host library plus T4-verified CUDA; other
+  GPUs are best-effort. This will be called out in this file's
+  changelog entry the first time CUDA gets hardware-verified CI on
+  more than one architecture (see `.github/workflows/ci.yml`'s
+  `cuda-tests` job, currently `if: false`).
 
-## Pre-1.0 stability note
+## Pre-1.0 stability note (history)
 
-Per semver's own rules, `0.x.y` carries no compatibility guarantee at
-all — a `0.22.0` → `0.23.0` bump is technically allowed to break
-anything. This project doesn't intend to use that license casually:
-the MINOR/PATCH distinctions above are followed in the `0.x` line too,
-specifically so that early adopters get a meaningful signal. `1.0.0`
-will be cut once (a) the CUDA kernels are hardware-verified, and (b)
-the API surface has held stable through at least one full deprecation
-cycle for anything changed along the way.
+Per semver's own rules, `0.x.y` carried no compatibility guarantee at
+all — a `0.22.0` → `0.23.0` bump was technically allowed to break
+anything. The project didn't use that license casually: the
+MINOR/PATCH distinctions above were followed in the `0.x` line too,
+specifically so that early adopters got a meaningful signal. The
+`1.0.0` release (2026-12-08) marks the first hardware-verified
+release (Tesla T4, `sm_75`); from `1.0.0` onward the compatibility
+guarantee described above applies to every future release.

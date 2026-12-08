@@ -2,17 +2,17 @@
 
 # HL-HexCore
 
-**A Paged, Prefix-Sharing, Quantized KV-Cache & CUDA Attention Engine for LLM Inference**
+**A paged, prefix-sharing, quantized (FP16 / INT4 / INT2) KV-cache & CUDA attention engine for LLM inference**
 
 *Engineered in C++20 and CUDA by [Happy Lite](https://github.com/HappyLite-AI)*
 
-[![Version](https://img.shields.io/badge/Version-0.22.0-0969da)](VERSIONING.md)
+[![Version](https://img.shields.io/badge/Version-1.0-0969da)](VERSIONING.md)
 [![Language](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus)](https://en.cppreference.com/w/cpp/20)
 [![CUDA](https://img.shields.io/badge/CUDA-sm__75%2B-76B900?logo=nvidia)](https://developer.nvidia.com/cuda-toolkit)
 [![Verification](https://img.shields.io/badge/Verification-24%2F24%20Passed-2ea44f)](#6-formal-verification--fuzzing-suite)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[**Overview**](#1-overview) · [**Architecture**](#2-system-architecture) · [**Benchmarks**](#3-empirical-benchmarks) · [**Quickstart**](#4-quickstart--installation) · [**C++ & Python API**](#5-usage-examples) · [**Verification**](#6-formal-verification--fuzzing-suite) · [**Honest Status**](#7-honest-engineering-status--roadmap)
+[**Overview**](#1-overview) · [**Quickstart**](#2-quickstart--installation) · [**Architecture**](#3-system-architecture) · [**Benchmarks**](#4-empirical-benchmarks) · [**Usage**](#5-usage-examples) · [**Verification**](#6-formal-verification--fuzzing-suite) · [**Status**](#7-honest-engineering-status--roadmap)
 
 </div>
 
@@ -20,22 +20,82 @@
 
 ## 1. Overview
 
-During autoregressive Large Language Model (LLM) decoding, every generated token must attend to the key (`K`) and value (`V`) states of all preceding tokens. As sequence lengths and concurrent batch sizes scale, the **KV cache** rapidly becomes the primary bottleneck in both GPU High-Bandwidth Memory (HBM/VRAM) capacity and memory-bus bandwidth.
+Every token an LLM generates must attend to the keys and values of all previous tokens. As context grows, that **KV cache** becomes the dominant consumer of GPU memory — and the hard limit on batch size.
 
-**HL-HexCore** (`v0.22.0`) is a zero-dependency C++20 host block allocator and custom CUDA paged-attention engine designed for compact and frontier language models. It combines fixed-size **paged physical memory**, **copy-on-write (CoW) prefix sharing**, **revivable LRU eviction**, and **in-kernel `FP16` / `INT4` / `INT2` group-quantized attention**—reading compressed KV blocks directly inside CUDA registers without materializing full dequantized tensors in global memory.
+**HL-HexCore (`v1.0`)** is a zero-dependency C++20 host allocator plus a custom CUDA paged-attention engine built to remove that bottleneck. It combines four ideas:
 
-### Memory Footprint Reduction (Llama-3-8B Configuration)
-Measured using HL-HexCore's exact physical layout (`32 layers`, `8 KV heads`, `head_dim = 128`, `group_size = 32`, `block_size = 16`):
+- **Paged physical memory** — fixed-size blocks with per-sequence virtual-to-physical block tables.
+- **Copy-on-Write prefix sharing** — concurrent sequences share system prompts and few-shot prefixes at zero extra memory cost.
+- **Revivable LRU eviction** — freed blocks stay usable until real memory pressure arrives.
+- **In-kernel `FP16` / `INT4` / `INT2` attention** — compressed KV is read straight into CUDA registers; full dequantized tensors never touch global memory.
 
-| KV Precision | Bytes / Token (All Layers) | Bytes / Block (`16` Tokens) | Single `8,192`-Token Sequence | Memory Footprint vs. FP16 |
+> **Note:** HL-HexCore is an **inference engine, not a model checkpoint** — it ships no weights.
+
+### Memory Footprint (Llama-3-8B configuration)
+
+Measured with HL-HexCore's exact layout (`32` layers, `8` KV heads, `head_dim = 128`, `group_size = 32`, `block_size = 16`):
+
+| KV Precision | Bytes / Token (All Layers) | Bytes / Block (`16` Tokens) | Single `8,192`-Token Sequence | vs. FP16 |
 | :--- | :---: | :---: | :---: | :---: |
-| **FP16 (Baseline)** | `128 KiB` | `2.00 MiB` | `1.000 GiB` | `1.00x` (Baseline) |
+| **FP16 (baseline)** | `128 KiB` | `2.00 MiB` | `1.000 GiB` | `1.00x` |
 | **INT4 (`group=32`)** | `48 KiB` | `0.75 MiB` (`786,432 B`) | **`0.375 GiB`** | **`0.375x` (2.67x smaller)** |
 | **INT2 (`group=32`)** | `32 KiB` | `0.50 MiB` (`524,288 B`) | **`0.250 GiB`** | **`0.250x` (4.00x smaller)** |
 
 ---
 
-## 2. System Architecture
+## 2. Quickstart & Installation
+
+### 2.1 Install from PyPI (recommended)
+
+In a Kaggle notebook:
+
+```python
+!pip install hl-hexcore
+```
+
+In a terminal:
+
+```bash
+pip install hl-hexcore
+```
+
+Verify the installation:
+
+```python
+import hexcore
+print("HL-HexCore v1.0 ready on GPU/CPU!")
+```
+
+The import namespace is `hexcore`; the distribution is also published under the alias [`hexcore-llm`](https://pypi.org/project/hexcore-llm/) — see [`PACKAGING.md`](PACKAGING.md) for the full packaging story.
+
+**Live demo:** the [HL-HexCore Quickstart & Verification notebook](https://www.kaggle.com/code/happylite/hl-hexcore-quickstart-verification) runs the install and import checks end-to-end on Kaggle.
+
+### 2.2 Build from Source — Host Only, No GPU Required
+
+```bash
+git clone https://github.com/HappyLite-AI/HL-HexCore.git
+cd HL-HexCore
+
+cmake -S . -B build -DHEXCORE_BUILD_CUDA=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+```
+
+### 2.3 Full CUDA Build + One-Command Verification
+
+Pick your target architecture (`75` = Tesla T4, `80` = A100, `89` = L4 / RTX 4090, `90` = H100):
+
+```bash
+cmake -S . -B build -DHEXCORE_BUILD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+
+# Runs the complete 24-stage verification and benchmark harness
+python3 tools/full_check.py
+```
+
+---
+
+## 3. System Architecture
 
 ```mermaid
 flowchart LR
@@ -48,74 +108,49 @@ flowchart LR
 ```
 
 ### Core Capabilities
-* **Deterministic Paged Block Allocator:** Fixed-size physical blocks, per-sequence virtual-to-physical block tables, reference counting, sequence truncation, and configurable admission watermarks.
-* **Copy-on-Write (CoW) Prefix Sharing:** Multiple sequences share common system prompts or few-shot prefixes at zero memory overhead; physical block duplication occurs lazily only on the first divergent write.
-* **Revivable LRU Eviction Pool:** Freed blocks remain cached in an opt-in Least-Recently-Used (LRU) pool and can be revived in nanoseconds until physical memory pressure requires reclamation.
-* **Quantized CUDA Paged-Attention Kernels:** Supports `FP16`, `INT4`, and `INT2` layouts with per-group (`G = 32`) `FP16` scales. Includes single-CTA decode, chunked prefill, and opt-in Split-K parallel reductions for low-batch long-context decoding.
-* **Memory-Pressure Preflight & Observability:** Includes `MemoryAvailabilityCheck` preflight guards to avoid entering the OS OOM-killer danger zone, lock-free ring buffers, scoped latency timers, an optional loopback Prometheus metrics exporter, speculative prefetch reservations, and dual error-handling APIs (`HexcoreException` or `Result<T>` status codes).
-* **Zero Host Third-Party Dependencies:** `include/hexcore/host/` is strictly header-only **C++20** relying solely on the C++ Standard Library and POSIX primitives.
+
+- **Deterministic Paged Allocator:** Fixed-size physical blocks, per-sequence block tables, reference counting, sequence truncation, and configurable admission watermarks — with sub-microsecond host allocation (`42.6 ns/call`, over `23.4M calls/sec`).
+- **Copy-on-Write Prefix Sharing:** Common prompts are shared at zero memory cost; physical blocks duplicate lazily only on the first divergent write (`192.0 ns/call`).
+- **Revivable LRU Eviction Pool:** Freed blocks remain cached and revive in nanoseconds until physical memory pressure forces reclamation.
+- **Quantized CUDA Paged-Attention:** `FP16`, `INT4`, and `INT2` layouts with per-group (`G = 32`) `FP16` scales; single-CTA decode, chunked prefill, and opt-in Split-K reductions for low-batch, long-context decoding.
+- **Observability & Safety Rails:** `MemoryAvailabilityCheck` preflight guards against the OS OOM-killer, lock-free telemetry ring buffers, scoped latency timers, an optional loopback Prometheus exporter, and dual error-handling APIs (`HexcoreException` or `Result<T>` status codes).
+- **Zero Host Dependencies:** `include/hexcore/host/` is header-only **C++20** — C++ Standard Library and POSIX only, nothing else.
 
 ---
 
-## 3. Empirical Benchmarks
+## 4. Empirical Benchmarks
 
-All benchmarks are reproducible via `benchmarks/host/bench_paged_kv_cache.cpp` and `benchmarks/cuda/bench_paged_attention.cu` (raw execution logs are archived under `tests/cuda/results/colab_t4_2026-12-05/`).
+Reproduce everything with `benchmarks/host/bench_paged_kv_cache.cpp` and `benchmarks/cuda/bench_paged_attention.cu`; raw execution logs are archived under `tests/cuda/results/colab_t4_2026-12-05/`.
 
-### 3.1 Host Paged Allocator Throughput (`bench_paged_kv_cache`)
-Configured for `INT4`, `head_dim = 128`, `group_size = 32`, `32 layers`, `8 KV heads`, `block_size = 16`:
+### 4.1 Host Paged Allocator Throughput
 
-| Operation | Workload Scale | Total Execution Time | Per-Call Latency | Throughput |
+Configured for `INT4`, `head_dim = 128`, `group_size = 32`, `32` layers, `8` KV heads, `block_size = 16`:
+
+| Operation | Workload | Total Time | Per-Call Latency | Throughput |
 | :--- | :--- | :---: | :---: | :---: |
 | **`grow_sequence()`** | `128,000` calls (`256 seqs × 500 steps`) | `5.45 ms` | **`42.6 ns / call`** | **`23,478,700 calls/sec`** |
-| **`share_block()` (CoW Prefix)** | `5,000` shares onto `1` hot block (`refcount = 5001`) | `0.96 ms` | **`192.0 ns / call`** | **`5,208,333 calls/sec`** |
-| **`export_block_table()`** | `2,000` exports (`256 seqs`, up to `2048 tokens`) | `57.61 ms` | **`28.81 µs / call`** | **`34,716 exports/sec`** |
+| **`share_block()`** (CoW prefix) | `5,000` shares onto `1` hot block (`refcount = 5001`) | `0.96 ms` | **`192.0 ns / call`** | **`5,208,333 calls/sec`** |
+| **`export_block_table()`** | `2,000` exports (`256 seqs`, up to `2048` tokens) | `57.61 ms` | **`28.81 µs / call`** | **`34,716 exports/sec`** |
 
-### 3.2 CUDA Paged-Attention Kernel Latency (`bench_paged_attention` on NVIDIA Tesla T4 `sm_75`)
-Single-layer paged decode execution across `32` query heads and `8` KV heads (`GQA 4:1`, `head_dim = 128`):
+### 4.2 CUDA Paged-Attention Kernel Latency (Tesla T4, `sm_75`)
 
-| Workload Configuration | KV Precision | Kernel Launch Latency | Physical KV Read Bandwidth | KV Arena Footprint (32 Layers) |
+Single-layer paged decode, `32` query heads × `8` KV heads (`GQA 4:1`, `head_dim = 128`):
+
+| Workload | KV Precision | Kernel Launch Latency | Physical KV Read Bandwidth | KV Arena (32 Layers) |
 | :--- | :---: | :---: | :---: | :---: |
 | **`batch = 32, seqlen = 512`** | `FP16` | `1.9533 ms` | `34.4 GB/s` | `2.00 GiB` |
 | **`batch = 32, seqlen = 512`** | **`INT4`** | **`1.3717 ms` (1.42x faster)** | `18.3 GB/s` | **`0.75 GiB` (2.67x smaller)** |
 | **`batch = 32, seqlen = 2048`** | `FP16` | `5.2500 – 5.6583 ms` | `47.4 – 51.1 GB/s` | `8.00 GiB` |
-| **`batch = 32, seqlen = 2048`** | **`INT4`** | **`5.0600 – 5.3801 ms`** | `18.7 GB/s` | **`3.00 GiB` (2.67x smaller)** |
-
----
-
-## 4. Quickstart & Installation
-
-### 4.1 Install as a Python Package (`pip`)
-Directly from GitHub (note: on PyPI the distribution name is `hexcore-llm` because `hexcore` is already taken, while the Python import namespace remains `import hexcore` — see [`PACKAGING.md`](PACKAGING.md) and [`hexcore/cuda/BUILD_AND_TEST.md`](hexcore/cuda/BUILD_AND_TEST.md) for wheel builds and CUDA extension details):
-```bash
-pip install git+https://github.com/HappyLite-AI/HL-HexCore.git
-```
-
-### 4.2 Build from Source (C++20 Host-Only — No GPU Required)
-```bash
-git clone https://github.com/HappyLite-AI/HL-HexCore.git
-cd HL-HexCore
-
-cmake -S . -B build -DHEXCORE_BUILD_CUDA=OFF -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-ctest --test-dir build --output-on-failure
-```
-
-### 4.3 Full CUDA GPU Build & One-Command Verification
-Specify your target NVIDIA architecture (`75` = Tesla T4, `80` = A100, `89` = L4 / RTX 4090, `90` = H100):
-```bash
-cmake -S . -B build -DHEXCORE_BUILD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-
-# Run the complete 24-stage verification and benchmark harness
-python3 tools/full_check.py
-```
+| **`batch = 32, seqlen = 2048`** | **`INT4`** | `5.0600 – 5.3801 ms` | `18.7 GB/s` | **`3.00 GiB` (2.67x smaller)** |
 
 ---
 
 ## 5. Usage Examples
 
 ### 5.1 C++20 Host Paged KV-Cache & Copy-on-Write
-*(Compiled under `-Wall -Wextra -Werror -pedantic` as part of release verification)*
+
+*(Compiled with `-Wall -Wextra -Werror -pedantic` as part of release verification.)*
+
 ```cpp
 #include <hexcore/host/paged_kv_cache.hpp>
 using namespace hexcore::host;
@@ -153,16 +188,27 @@ int main() {
 }
 ```
 
+### 5.2 Python
+
+```python
+!pip install hl-hexcore
+
+import hexcore
+print("HL-HexCore v1.0 ready on GPU/CPU!")
+```
+
+The pybind11 host bindings (`hexcore.host`: allocator, exceptions, metrics) and the PyTorch CUDA extension are documented in [`PACKAGING.md`](PACKAGING.md) and [`hexcore/cuda/BUILD_AND_TEST.md`](hexcore/cuda/BUILD_AND_TEST.md).
+
 ---
 
 ## 6. Formal Verification & Fuzzing Suite
 
-Release **`v0.22.0`** is gated by a **24-stage automated verification pipeline** (`24 of 24 stages passed, 0 failed, 0 skipped` on Tesla T4 `sm_75`). Raw logs are committed under [`tests/cuda/results/colab_t4_2026-12-05/`](tests/cuda/results/colab_t4_2026-12-05/):
+Release **`v1.0`** is gated by a **24-stage automated verification pipeline** (`24 of 24 stages passed, 0 failed, 0 skipped` on Tesla T4 `sm_75`). Raw logs are committed under [`tests/cuda/results/colab_t4_2026-12-05/`](tests/cuda/results/colab_t4_2026-12-05/):
 
 | Verification Domain | Tooling & Coverage Executed | Status |
 | :--- | :--- | :---: |
 | **Host Memory & Concurrency Safety** | `AddressSanitizer (ASan)`, `UndefinedBehaviorSanitizer (UBSan)`, `ThreadSanitizer (TSan)`, `Valgrind` (`0 leaks`), `clang -Wall -Wextra -Werror -pedantic` | ✅ **21/21 CTest Passed** |
-| **Host Adversarial Fuzzing** | `libFuzzer` (**`2.3M+` randomized state-machine executions** across standard and deep fuzz runs) + extreme boundary & overflow regression tests | ✅ **0 Crashes / 0 Leaks** |
+| **Host Adversarial Fuzzing** | `libFuzzer` (**`2.3M+` randomized state-machine executions**) + extreme boundary & overflow regression tests | ✅ **0 Crashes / 0 Leaks** |
 | **CUDA Numerical Exactness** | Paged GPU outputs cross-checked against an independent CPU reference across `FP16`, `INT4`, and `INT2` (decode, chunked prefill, Split-K) | ✅ **100% Bit/Tolerance Match** |
 | **GPU Differential Fuzzing** | `400` randomized differential fuzz configurations + 10-minute GPU soak test (`1,579` additional cases) | ✅ **1,979/1,979 Passed** |
 | **GPU Hardware Sanitizers** | NVIDIA `compute-sanitizer --tool memcheck` and `--tool racecheck` across all kernel paths | ✅ **0 Memory/Race Errors** |
@@ -172,19 +218,20 @@ Release **`v0.22.0`** is gated by a **24-stage automated verification pipeline**
 
 ## 7. Honest Engineering Status & Roadmap
 
-**HL-HexCore** (`v0.22.0`) is a rigorously verified research prototype, not yet drop-in production serving software. What you should know before deploying it:
+**HL-HexCore (`v1.0`) is a rigorously verified research prototype — not yet drop-in production serving software.** What you should know before deploying it:
 
-1. **Correct, But Not Yet Bandwidth-Saturated:** On a Tesla T4 (`sm_75`), decode reaches roughly `25–53 GB/s` of the card's `~320 GB/s` theoretical memory bandwidth (`~8–17%`). A well-tuned production kernel should reach `70%+`.
-2. **Quantized Latency vs. Memory Savings:** `INT4` and `INT2` reduce memory by **2.67x** and **4.00x**, and `INT4` is **1.42x faster** at `seqlen = 512` (`1.37 ms` vs. `1.95 ms`), but at `seqlen = 2048` single-layer decode latency is still close to `FP16` (`5.06 ms` vs. `5.25 ms`) until vectorized GQA register unpacking is enabled across all paths.
-3. **Hardware & Quality Validation Scope:** Verified end-to-end on one GPU model (NVIDIA Tesla T4 `sm_75`). Other architectures (`sm_80`, `sm_89`, `sm_90`) compile cleanly, but end-to-end perplexity and downstream task accuracy impacts of `INT4`/`INT2` KV quantization on full models are not measured in this repository yet.
-4. **Fixed Head Dimension & Sketch Headers:** Active CUDA kernels specialize on `head_dim = 128`. In addition, `include/hexcore/cuda/persistent_kernel.cuh` is an architectural header sketch and is not wired into the active runtime dispatch path.
-5. **OOM-Killer Danger Zone & Thread Safety:** Allocating near total host/GPU memory limits risks triggering the OS OOM-killer before exceptions can propagate—use `MemoryAvailabilityCheck` preflight guards (see [`ADVERSARIAL_TESTING_REPORT.md`](ADVERSARIAL_TESTING_REPORT.md)). `PagedKVCache` is intentionally not thread-safe on the hot path (`42.6 ns/call`); synchronize externally (see [`SECURITY.md`](SECURITY.md)).
+1. **Correct, but not yet bandwidth-saturated.** On a Tesla T4 (`sm_75`), decode reaches roughly `25–53 GB/s` of the card's `~320 GB/s` theoretical bandwidth (`~8–17%`). A well-tuned production kernel should reach `70%+`.
+2. **Quantized latency vs. memory savings.** `INT4` and `INT2` reduce memory by **2.67x** and **4.00x**, and `INT4` is **1.42x faster** at `seqlen = 512` (`1.37 ms` vs `1.95 ms`) — but at `seqlen = 2048` decode latency is still close to `FP16` (`5.06 ms` vs `5.25 ms`) until vectorized GQA register unpacking is enabled across all paths.
+3. **Hardware & quality validation scope.** Verified end-to-end on one GPU model (Tesla T4 `sm_75`). Other architectures (`sm_80`, `sm_89`, `sm_90`) compile cleanly, but perplexity and downstream-task accuracy impact of `INT4`/`INT2` KV quantization on full models is not yet measured in this repository.
+4. **Fixed head dimension & sketch headers.** Active CUDA kernels specialize on `head_dim = 128`. In addition, `include/hexcore/cuda/persistent_kernel.cuh` is an architectural sketch and is not wired into the active runtime dispatch path.
+5. **OOM-killer danger zone & thread safety.** Allocating near total host/GPU memory limits can trigger the OS OOM-killer before exceptions propagate — use `MemoryAvailabilityCheck` preflight guards (see [`ADVERSARIAL_TESTING_REPORT.md`](ADVERSARIAL_TESTING_REPORT.md)). `PagedKVCache` is intentionally not thread-safe on the hot path (`42.6 ns/call`); synchronize externally (see [`SECURITY.md`](SECURITY.md)).
 
 ### Roadmap
-* Optimize the decode kernel toward `>=70%` of peak memory bandwidth and make `INT4` consistently faster than `FP16` across all sequence lengths.
-* Measure perplexity and task accuracy of `FP16` vs. `INT4` vs. `INT2` KV cache on `HL-Code-400M` and Llama-family models.
-* Verify on Ampere (`A100`), Ada (`L4` / `RTX 4090`), and Hopper (`H100`) GPUs and benchmark head-to-head against `vLLM` and `FlashInfer`.
-* Support `head_dim = 64` / `256`, `FP8` KV layouts, and publish prebuilt `hexcore-llm` wheels to PyPI.
+
+- Optimize the decode kernel toward `>=70%` of peak memory bandwidth and make `INT4` consistently faster than `FP16` across all sequence lengths.
+- Measure perplexity and task accuracy of `FP16` vs `INT4` vs `INT2` KV cache on `HL-Code-400M` and Llama-family models.
+- Verify on Ampere (`A100`), Ada (`L4` / `RTX 4090`), and Hopper (`H100`) GPUs and benchmark head-to-head against `vLLM` and `FlashInfer`.
+- Support `head_dim = 64` / `256`, `FP8` KV layouts, and publish prebuilt `hexcore-llm` wheels to PyPI.
 
 ---
 
@@ -213,7 +260,7 @@ sbom/                   CycloneDX SBOM metadata
 @software{rasuljanov2026hlhexcore,
   author       = {Rasuljanov, Muhammadali},
   title        = {{HL-HexCore: A Paged, Prefix-Sharing, Quantized KV-Cache and CUDA Attention Engine}},
-  version      = {0.22.0},
+  version      = {1.0},
   year         = {2026},
   organization = {Happy Lite},
   url          = {https://github.com/HappyLite-AI/HL-HexCore},
@@ -221,9 +268,10 @@ sbom/                   CycloneDX SBOM metadata
 }
 ```
 
-* **GitHub Organization:** [HappyLite-AI](https://github.com/HappyLite-AI)
-* **Hugging Face:** [HappyLite1](https://huggingface.co/HappyLite1)
-* **Kaggle Models:** [happylite](https://www.kaggle.com/happylite)
-* **X (Twitter):** [@Happy__Lite](https://x.com/Happy__Lite)
-* **LinkedIn:** [Rasuljanov Muhammadali](https://www.linkedin.com/in/rasuljanov-muhammadali-34b241404)
-* **Security & Contact:** [ttshavqatsiz@gmail.com](mailto:ttshavqatsiz@gmail.com)
+- **GitHub Organization:** [HappyLite-AI](https://github.com/HappyLite-AI)
+- **Hugging Face:** [HappyLite1](https://huggingface.co/HappyLite1)
+- **Kaggle Models:** [happylite](https://www.kaggle.com/happylite)
+- **Kaggle Quickstart Notebook:** [HL-HexCore Quickstart & Verification](https://www.kaggle.com/code/happylite/hl-hexcore-quickstart-verification)
+- **X (Twitter):** [@Happy__Lite](https://x.com/Happy__Lite)
+- **LinkedIn:** [Rasuljanov Muhammadali](https://www.linkedin.com/in/rasuljanov-muhammadali-34b241404)
+- **Security & Contact:** [ttshavqatsiz@gmail.com](mailto:ttshavqatsiz@gmail.com)

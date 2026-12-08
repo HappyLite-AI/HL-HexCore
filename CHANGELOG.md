@@ -6,7 +6,9 @@ versioning follows [Semantic Versioning](https://semver.org/) — see
 `VERSIONING.md` for what that means specifically for this project's
 mixed C++/Python/CUDA surface.
 
-## Unreleased -- security hardening pass and automation removal
+## [Unreleased]
+
+## [1.0.0] - 2026-12-08 -- first public release: security hardening, T4-verified CUDA
 
 ### Removed
 - **All AI automation**: `agents/` (`evolver.py`, `promoter.py`, `common.py`, README),
@@ -151,8 +153,6 @@ mixed C++/Python/CUDA surface.
   clamped to the block-table row, `-1` block sentinel never turned into an arena offset,
   launcher validates layout fields/pointers/scale/shared-memory against the device limit,
   TMA box limit corrected to 256. GPU test: `tests/cuda/test_attention_numerics.cu`.
-
-## [Unreleased]
 
 ### Added
 - **Session 4: thread-safety documentation + proof, and combinatorial
