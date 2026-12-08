@@ -1,5 +1,11 @@
 #include "hexcore/cuda/paged_attention_kernel.cuh"
-#include <cuda_pipeline.h>
+#if defined(__has_include)
+#  if __has_include(<cuda_pipeline.h>)
+#    include <cuda_pipeline.h>
+#  endif
+#else
+#  include <cuda_pipeline.h>
+#endif
 #include <algorithm>
 #include <cfloat>
 #include <cstdint>
