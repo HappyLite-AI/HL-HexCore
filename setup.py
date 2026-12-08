@@ -99,6 +99,23 @@ if want_cuda:
                 os.path.join(CUDA_HOME or "", "targets", "x86_64-linux", "lib", "stubs"),
                 "/usr/local/cuda/lib64/stubs",
             ) if os.path.isdir(d)]
+            libcuda_dirs = list(stub_dirs)
+            if not any(os.path.isfile(os.path.join(d, "libcuda.so")) for d in stub_dirs):
+                # Minimal / CUDA-13 images can ship stub directories without the
+                # unversioned libcuda.so (the driver only provides libcuda.so.1).
+                # Symlink the driver library into a private link dir so -lcuda
+                # resolves at link time; the real driver is loaded at run time.
+                import glob as _glob
+                import tempfile
+                link_dir = os.path.join(tempfile.gettempdir(), "hexcore-libcuda")
+                os.makedirs(link_dir, exist_ok=True)
+                for cand in (_glob.glob("/usr/lib/*/libcuda.so.1")
+                             + _glob.glob("/lib/*/libcuda.so.1")):
+                    dst = os.path.join(link_dir, "libcuda.so")
+                    if not os.path.lexists(dst):
+                        os.symlink(cand, dst)
+                    libcuda_dirs.append(link_dir)
+                    break
             ext_modules.append(
                 CUDAExtension(
                     name="hexcore.cuda._hexcore_cuda",
@@ -109,7 +126,7 @@ if want_cuda:
                     ],
                     include_dirs=[INCLUDE_DIR],
                     libraries=["cuda"],
-                    library_dirs=stub_dirs,
+                    library_dirs=libcuda_dirs,
                 )
             )
             cmdclass["build_ext"] = BuildExtension
