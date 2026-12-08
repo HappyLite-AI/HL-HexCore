@@ -109,8 +109,13 @@ if want_cuda:
                 import tempfile
                 link_dir = os.path.join(tempfile.gettempdir(), "hexcore-libcuda")
                 os.makedirs(link_dir, exist_ok=True)
-                for cand in (_glob.glob("/usr/lib/*/libcuda.so.1")
-                             + _glob.glob("/lib/*/libcuda.so.1")):
+                cands = []
+                for pat in ("/usr/lib/**/libcuda.so*", "/lib/**/libcuda.so*",
+                            "/usr/local/**/libcuda.so*"):
+                    cands += _glob.glob(pat, recursive=True)
+                for cand in cands:
+                    if ".so" not in os.path.basename(cand) or not os.path.isfile(cand):
+                        continue  # skip .a / broken symlinks
                     dst = os.path.join(link_dir, "libcuda.so")
                     if not os.path.lexists(dst):
                         os.symlink(cand, dst)
