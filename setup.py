@@ -1,8 +1,12 @@
 """setup.py for the HexCore Python package, published on PyPI as
-"hexcore-llm" (NOT bare "hexcore" -- that name is already taken by an
-unrelated project; see PACKAGING.md). Once published, install with:
+"hl-hexcore" (NOT bare "hexcore" -- that name is already taken by an
+unrelated project; see PACKAGING.md). Install with:
 
-    pip install hexcore-llm
+    pip install hl-hexcore
+
+("hexcore-llm" was a short-lived alias project carrying the same code;
+it is legacy. "hl-hexcore" is canonical because every install command
+in the docs, the Kaggle card and the quickstart notebook uses it.)
 
 ...and it's used in code exactly the same either way:
 
@@ -114,7 +118,7 @@ if want_cuda:
               "Skipping hexcore.cuda extension.", file=sys.stderr)
 
 setup(
-    name="hexcore-llm",
+    name="hl-hexcore",
     # NOTE: the PyPI DISTRIBUTION name ("hexcore-llm", what you type after
     # `pip install`) is deliberately different from the importable module
     # name ("hexcore", what you type after `import`) -- this is a normal,

@@ -66,7 +66,7 @@ import hexcore
 print("HL-HexCore v1.0 ready on GPU/CPU!")
 ```
 
-The import namespace is `hexcore`; the distribution is also published under the alias [`hexcore-llm`](https://pypi.org/project/hexcore-llm/) — see [`PACKAGING.md`](PACKAGING.md) for the full packaging story.
+The import namespace is `hexcore`; the distribution on PyPI is [`hl-hexcore`](https://pypi.org/project/hl-hexcore/) — see [`PACKAGING.md`](PACKAGING.md) for the full packaging story (`hexcore-llm` is a legacy alias project).
 
 **Live demo:** the [HL-HexCore Quickstart & Verification notebook](https://www.kaggle.com/code/happylite/hl-hexcore-quickstart-verification) runs the install and import checks end-to-end on Kaggle.
 
@@ -231,7 +231,7 @@ Release **`v1.0`** is gated by a **24-stage automated verification pipeline** (`
 - Optimize the decode kernel toward `>=70%` of peak memory bandwidth and make `INT4` consistently faster than `FP16` across all sequence lengths.
 - Measure perplexity and task accuracy of `FP16` vs `INT4` vs `INT2` KV cache on `HL-Code-400M` and Llama-family models.
 - Verify on Ampere (`A100`), Ada (`L4` / `RTX 4090`), and Hopper (`H100`) GPUs and benchmark head-to-head against `vLLM` and `FlashInfer`.
-- Support `head_dim = 64` / `256`, `FP8` KV layouts, and publish prebuilt `hexcore-llm` wheels to PyPI.
+- Support `head_dim = 64` / `256`, `FP8` KV layouts, and publish prebuilt `hl-hexcore` wheels to PyPI.
 
 ---
 

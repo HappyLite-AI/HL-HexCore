@@ -1,0 +1,9 @@
+# build artifacts
+dist/
+*.egg-info/
+build/
+__pycache__/
+*.pyc
+
+# local test fixtures (cloned on demand, see benchmarks/flashinfer-bench/tests/)
+benchmarks/flashinfer-trace-check/

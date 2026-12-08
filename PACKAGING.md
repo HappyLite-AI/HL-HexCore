@@ -1,5 +1,12 @@
 # Packaging Status: `pip install hexcore-llm`
 
+> **UPDATE 2026-12-08 — canonical name is `hl-hexcore`.** The name that
+> actually ships everywhere (Kaggle card, quickstart notebook, README
+> quickstart) is `pip install hl-hexcore`, and that PyPI project exists
+> (currently `0.22.0.post1`, next release `1.0.0`). `hexcore-llm` below
+> was a short-lived alias project (`0.22.0`) — kept for history, legacy,
+> do not publish to it again. `setup.py` now declares `name="hl-hexcore"`.
+
 ## The naming situation (read this first)
 
 **Plain `hexcore` is NOT available.** Verified by querying

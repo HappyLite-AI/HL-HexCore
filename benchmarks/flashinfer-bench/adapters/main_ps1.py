@@ -89,11 +89,12 @@ def _pack_arena(k_cache, v_cache, kv_indptr, kv_indices, lens_tokens, t_max):
         )
         within = pos - torch.repeat_interleave(offsets, counts)
         phys = seq_of * int(t_max) + within
-        page_of_token = torch.repeat_interleave(kv_indices.to(torch.long), counts)
+        page_of_token = kv_indices.to(torch.long)   # ps1: one page == one token
         k_flat = k_cache.squeeze(1)   # [P, 8, 128]
         v_flat = v_cache.squeeze(1)
-        a4[phys, 0::2] = k_flat[page_of_token].unsqueeze(2)   # [T, 8, 1, 128]
-        a4[phys, 1::2] = v_flat[page_of_token].unsqueeze(2)
+        # index_put needs exact dtype match (slice-assign would auto-convert)
+        a4[phys, 0::2] = k_flat[page_of_token].to(torch.float16).unsqueeze(2)
+        a4[phys, 1::2] = v_flat[page_of_token].to(torch.float16).unsqueeze(2)
 
     if len(_arena_cache) >= 4:
         _arena_cache.clear()
