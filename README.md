@@ -313,3 +313,13 @@ sbom/                   CycloneDX SBOM metadata
 - **X (Twitter):** [@Happy__Lite](https://x.com/Happy__Lite)
 - **LinkedIn:** [Rasuljanov Muhammadali](https://www.linkedin.com/in/rasuljanov-muhammadali-34b241404)
 - **Security & Contact:** [ttshavqatsiz@gmail.com](mailto:ttshavqatsiz@gmail.com)
+
+## 10. The HappyLite Campaign
+
+HL-HexCore is part of **HappyLite** — open-source infrastructure competing with the giants, one honest, reproducible benchmark at a time.
+
+| Sibling project | What it does |
+| :--- | :--- |
+| [HL-Code-Tokenizer-32K](https://github.com/HappyLite-AI/HL-Code-Tokenizer-32K) | 32K byte-level BPE tokenizer that solves the **Embedding Parameter Trap** for <1B models — saves 74–84% of embedding parameters vs frontier vocabularies |
+
+Also on [Hugging Face](https://huggingface.co/HappyLite1/HL-HexCore) · [Kaggle](https://www.kaggle.com/models/happylite/hl-hexcore) · [HF Collection](https://huggingface.co/collections/HappyLite1/happylite-efficient-llm-infrastructure-6b1945bb4d1203b33c515e79)
