@@ -1,5 +1,10 @@
 # PR body — flashinfer-ai/flashinfer-trace
 
+> **STATUS (2026-12-09): ✅ PR OPEN — https://huggingface.co/datasets/flashinfer-ai/flashinfer-trace/discussions/320**
+> Fork: `HappyLite1/flashinfer-trace` (server-side duplicate). Solutions under
+> `solutions/happylite-hexcore/gqa_paged/gqa_paged_decode_h32_kv8_d128_ps{64,1}/` + inline in PR comments.
+> Rendered file diff may show empty (Xet-duplicate history mismatch) — full JSONs are in the PR for review.
+
 > Copy this into the PR description when opening the PR against
 > https://huggingface.co/datasets/flashinfer-ai/flashinfer-trace
 > (fork → copy `solutions/happylite-hexcore/` + `traces/happylite-hexcore/`
