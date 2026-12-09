@@ -5,8 +5,8 @@ This directory holds every submission kit. Status as of 2026-12-08:
 
 | # | Benchmark | What it measures | Status | Where |
 |---|---|---|---|---|
-| 1 | **vLLM head-to-head (T4)** | serving tok/s + KV memory vs vLLM | 🟡 **kit ready — needs a T4 run** | `vllm-vs-hexcore/` |
-| 2 | **FlashInfer-Bench** | public kernel leaderboard, GQA paged decode | 🟡 **solutions packaged — needs GPU validation + PR** | `flashinfer-bench/` |
+| 1 | **vLLM head-to-head (T4)** | serving tok/s + KV memory vs vLLM | ✅ **DONE — first T4 run 2026-12-09** (vLLM 168.1 out tok/s @conc8; kernel: INT4 **1.78× faster than FP16** @seq512, 4× less KV) | [`RESULTS_TEMPLATE.md`](vllm-vs-hexcore/RESULTS_TEMPLATE.md) · [run](https://www.kaggle.com/code/happylite/hl-hexcore-vs-vllm-t4-head-to-head) |
+| 2 | **FlashInfer-Bench** | public kernel leaderboard, GQA paged decode | 🟡 **validation kernel running** — ps64 definition currently has **0 solutions** (would rank **#1**), ps1 has 8 (2 of them fail correctness) | [validation run](https://www.kaggle.com/code/happylite/hl-hexcore-flashinfer-bench-validation) · [leaderboard](https://bench.flashinfer.ai/) |
 | 3 | **MLPerf Inference** | industry-standard serving/accuracy suite | ⚪ **gated — registration required first** | checklist below |
 | 4 | **Artificial Analysis** | API-provider quality/perf rankings | ⚪ **blocked — ranks hosted endpoints, not libraries** | see note below |
 
