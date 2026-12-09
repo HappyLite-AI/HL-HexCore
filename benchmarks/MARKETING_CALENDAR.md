@@ -447,3 +447,71 @@ No demo call required.
 
 ### LinkedIn — team/culture
 > We don't have a benchmark story. We have a benchmark *habit*: every claim ships with the harness that produced it, the raw log, and a notebook to contradict us. It's slower. It's also the only way infrastructure earns trust. [STATUS]
+
+---
+
+# Project 2 — HL-Code-Tokenizer-32K posts (swap into any day)
+
+**Links:** `[TOK-GH]` = https://github.com/HappyLite-AI/HL-Code-Tokenizer-32K · `[TOK-HF]` = https://huggingface.co/HappyLite1/HL-Code-Tokenizer-32K · `[TOK-KG]` = https://www.kaggle.com/models/happylite/hl-code-tokenizer-32k
+
+### X — the trap
+The Embedding Parameter Trap kills small models:
+
+A <1B model with GPT-4o's 200K vocab spends ~205M params on embeddings alone (d=1024). That's 25–40% of the budget — on lookup tables.
+
+HL-Code-Tokenizer-32K: 32,768 slots, every one of them code/math/tech-English. ~34M params. The savings go to actual layers.
+
+[TOK-GH]
+
+### X — the table
+32K vocab vs frontier tokenizers on code — and we're competitive:
+
+Python: 123 tok (GPT-4o: 92, Llama-3: 92)
+C++: 116 (63, 64)
+LaTeX+think: 97 (77, 79)
+
+4–6× smaller vocabulary. The point: what we DON'T tokenize (non-target scripts via byte fallback) is what makes <1B models trainable.
+
+[TOK-HF]
+
+### X — FIM + CoT
+One tokenizer, modern workflow built in:
+
+• <|fim_prefix|> <|fim_middle|> <|fim_suffix|> (fill-in-the-middle)
+• <think> </think> (test-time reasoning)
+• <|endoftext|>
+
+Plus 100% lossless whitespace — Python indentation survives round-trips exactly. No <unk> token exists.
+
+### X — CTA
+Training a small code/reasoning model?
+
+Your tokenizer decides your embedding budget. 128K vocab = 131M embedding params at d=1024. 32K = 34M. The difference is your transformer depth.
+
+HL-Code-Tokenizer-32K — Apache-2.0: [TOK-KG]
+
+### LinkedIn — the campaign story
+> **Why we built a 32K tokenizer when everyone else ships 128K–200K.**
+>
+> Frontier vocabularies are built for frontier models. Port one into a <1B model and you trigger the Embedding Parameter Trap: 25–40% of your parameter budget disappears into input/output embedding matrices (at d=1024, GPT-4o's 200K vocab ≈ 205M parameters — on lookup tables).
+>
+> HL-Code-Tokenizer-32K is deliberately narrow: 32,768 byte-level BPE slots, dedicated entirely to source code, LaTeX, and technical English. The result: ~33.6M embedding parameters — a 74–84% reduction — with competitive compression on our target domains, FIM and chain-of-thought control tokens built in, and 100% lossless round-trips for Python indentation.
+>
+> Narrow where it counts. Lossless everywhere else (byte fallback — there is no <unk> token).
+>
+> Free, Apache-2.0: [TOK-HF] · Benchmarks and design rationale: [TOK-GH]
+>
+> Part of the HappyLite Campaign — sibling to HL-HexCore (4–8× KV capacity). We're building compact-model infrastructure in public, competing with the giants one honest benchmark at a time.
+>
+> #NLP #Tokenizers #SLM #OpenSource
+
+### LinkedIn — engineering post
+> **Lossless or useless: the round-trip test every tokenizer should pass.**
+>
+> `assert tokenizer.decode(tokenizer.encode(text)) == text`
+>
+> It looks trivial. It isn't — whitespace handling breaks it constantly in indentation-sensitive languages. Our HL-Code-Tokenizer-32K maps contiguous whitespace blocks to dedicated vocabulary entries, so Python and YAML survive exactly. Combined with byte fallback, there is literally no input that produces <unk> or decodes differently.
+>
+> Details + benchmarks: [TOK-GH]
+>
+> #Engineering #NLP
