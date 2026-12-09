@@ -23,6 +23,46 @@ if(HEXCORE_BUILD_CUDA)
     set(CMAKE_CUDA_STANDARD 20)
     set(CMAKE_CUDA_STANDARD_REQUIRED ON)
     find_package(CUDAToolkit REQUIRED)
+    # Container images often ship the NVIDIA driver as libcuda.so.1 only (no
+    # unversioned name, no toolkit stubs), in which case FindCUDAToolkit does not
+    # create the CUDA::cuda_driver imported target and every target_link_libraries
+    # below degrades into a literal `-lCUDA::cuda_driver` link error. Reconstruct
+    # the target from whatever driver library we can find.
+    if(NOT TARGET CUDA::cuda_driver)
+        set(_hexcore_cuda_driver "")
+        set(_hexcore_cuda_driver_candidates
+            "${CUDAToolkit_LIBRARY_ROOT}/lib64/stubs/libcuda.so"
+            "${CUDAToolkit_LIBRARY_ROOT}/lib64/libcuda.so"
+            "${CUDAToolkit_LIBRARY_ROOT}/targets/x86_64-linux/lib/stubs/libcuda.so"
+            "${CUDAToolkit_LIBRARY_ROOT}/targets/x86_64-linux/lib/libcuda.so"
+            /usr/local/cuda/lib64/stubs/libcuda.so
+            /usr/lib/x86_64-linux-gnu/libcuda.so
+            /usr/lib/x86_64-linux-gnu/libcuda.so.1
+            /usr/lib/wsl/lib/libcuda.so.1
+            /usr/lib64/libcuda.so.1)
+        foreach(_c IN LISTS _hexcore_cuda_driver_candidates)
+            if(EXISTS "${_c}")
+                set(_hexcore_cuda_driver "${_c}")
+                break()
+            endif()
+        endforeach()
+        if(NOT _hexcore_cuda_driver)
+            file(GLOB_RECURSE _hexcore_cuda_found "/usr/lib/*/libcuda.so*" "/usr/local/*/libcuda.so*")
+            if(_hexcore_cuda_found)
+                list(GET _hexcore_cuda_found 0 _hexcore_cuda_driver)
+            endif()
+        endif()
+        if(_hexcore_cuda_driver)
+            add_library(CUDA::cuda_driver UNKNOWN IMPORTED)
+            set_target_properties(CUDA::cuda_driver PROPERTIES
+                IMPORTED_LOCATION "${_hexcore_cuda_driver}")
+            message(STATUS "hexcore: reconstructed CUDA::cuda_driver -> ${_hexcore_cuda_driver}")
+        else()
+            message(FATAL_ERROR
+                "hexcore: libcuda (NVIDIA driver library) not found. "
+                "Install the driver, or the CUDA toolkit stubs (lib64/stubs/libcuda.so).")
+        endif()
+    endif()
 else()
     project(hexcore_phase22 LANGUAGES CXX)
 endif()
