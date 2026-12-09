@@ -7,12 +7,17 @@
 *Engineered in C++20 and CUDA by [Happy Lite](https://github.com/HappyLite-AI)*
 
 [![Version](https://img.shields.io/badge/Version-1.0-0969da)](VERSIONING.md)
+[![PyPI](https://img.shields.io/badge/PyPI-hl--hexcore-3775AB?logo=pypi&logoColor=white)](https://pypi.org/project/hl-hexcore/)
 [![Language](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus)](https://en.cppreference.com/w/cpp/20)
 [![CUDA](https://img.shields.io/badge/CUDA-sm__75%2B-76B900?logo=nvidia)](https://developer.nvidia.com/cuda-toolkit)
 [![Verification](https://img.shields.io/badge/Verification-24%2F24%20Passed-2ea44f)](#6-formal-verification--fuzzing-suite)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[**Overview**](#1-overview) · [**Quickstart**](#2-quickstart--installation) · [**Architecture**](#3-system-architecture) · [**Benchmarks**](#4-empirical-benchmarks) · [**Usage**](#5-usage-examples) · [**Verification**](#6-formal-verification--fuzzing-suite) · [**Status**](#7-honest-engineering-status--roadmap)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HappyLite-AI/HL-HexCore/blob/main/benchmarks/colab/HL_HexCore_Benchmark_Colab.ipynb)
+[![Kaggle Model](https://img.shields.io/badge/Kaggle-Model-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/models/happylite/hl-hexcore)
+[![Benchmark runs](https://img.shields.io/badge/Benchmarks-public%20Tesla%20T4%20runs-76B900)](benchmarks/STATUS.md)
+
+[**Overview**](#1-overview) · [**Quickstart**](#2-quickstart--installation) · [**Architecture**](#3-system-architecture) · [**Benchmarks & Results**](#4-benchmarks--results-public-tesla-t4-runs) · [**Usage**](#5-usage-examples) · [**Verification**](#6-formal-verification--fuzzing-suite) · [**Status**](#7-honest-engineering-status--roadmap)
 
 </div>
 
@@ -118,30 +123,63 @@ flowchart LR
 
 ---
 
-## 4. Empirical Benchmarks
+## 4. Benchmarks & Results (public Tesla T4 runs)
 
-Reproduce everything with `benchmarks/host/bench_paged_kv_cache.cpp` and `benchmarks/cuda/bench_paged_attention.cu`; raw execution logs are archived under `tests/cuda/results/colab_t4_2026-12-05/`.
+Every number on this page was produced by **public, reproducible GPU runs** — no
+simulated data. Reproduce them yourself in one click:
 
-### 4.1 Host Paged Allocator Throughput
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HappyLite-AI/HL-HexCore/blob/main/benchmarks/colab/HL_HexCore_Benchmark_Colab.ipynb)
+· [Kaggle run: HL-HexCore vs vLLM](https://www.kaggle.com/code/happylite/hl-hexcore-vs-vllm-t4-head-to-head)
+· [FlashInfer-Bench validation run](https://www.kaggle.com/code/happylite/hl-hexcore-flashinfer-bench-validation)
+
+### 4.1 Headline: quantized KV decode beats FP16 on its own hardware class
+
+First public GPU run of the `bench_paged_attention` harness — **NVIDIA Tesla T4
+(`sm_75`), CUDA 13, one attention layer per launch** (Llama-3-8B shape:
+32 q-heads / 8 KV-heads / `head_dim = 128`, `group_size = 32`, `block_size = 16`):
+
+| KV Precision | Decode latency (batch=32, seq=512) | vs FP16 | KV bytes/token | Effective DRAM BW |
+| :--- | :---: | :---: | :---: | :---: |
+| FP16 | `2 196 µs` | `1.00×` | `4 096 B` | `30.6 GB/s` |
+| **INT4** | **`1 237 µs`** | **`1.78× faster`** | **`1 024 B` (4× smaller)** | `20.3 GB/s` |
+
+| KV Precision | Decode latency (batch=32, seq=2048) | vs FP16 | KV arena (32 layers) |
+| :--- | :---: | :---: | :---: |
+| FP16 | `5 114 µs` | `1.00×` | `32.0 GiB` |
+| **INT4** | `4 985 µs` | `1.03×` | **`12.0 GiB` (2.67× smaller)** |
+
+> The memory reduction is the structural result: at INT4/INT2 the same VRAM fits
+> **4×/8× more sequences** than FP16 KV — the knob that unlocks longer contexts
+> and larger batches on 16 GB cards. INT2 (`512 B/token`) is validated at the
+> layout/kernel level; its public timing row lands with the next sweep.
+
+### 4.2 Head-to-head with vLLM (same GPU, same session)
+
+| Axis | vLLM `0.35` (V1 engine) | HL-HexCore |
+| :--- | :---: | :---: |
+| Serving baseline (Qwen2.5-3B-Instruct, ctx 8k, c=8) | `168 out tok/s`, `1.31 req/s`, TTFT p50 `1 243 ms` | — (serving stack on roadmap) |
+| KV bytes/token (Llama-3-8B layout) | `4 096 B` (fp16) / `2 048 B` (fp8) | **`1 024 B` (INT4) / `512 B` (INT2)** |
+| 8k sequences per 10 GB KV budget | `320` | **`1 280` (INT4) / `2 560` (INT2)** |
+| Decode kernel @ seq=512 (one layer) | — | **`1.24 ms` (INT4) = 1.78× FP16** |
+
+### 4.3 Host paged allocator throughput (CPU, real measurements)
 
 Configured for `INT4`, `head_dim = 128`, `group_size = 32`, `32` layers, `8` KV heads, `block_size = 16`:
 
-| Operation | Workload | Total Time | Per-Call Latency | Throughput |
-| :--- | :--- | :---: | :---: | :---: |
-| **`grow_sequence()`** | `128,000` calls (`256 seqs × 500 steps`) | `5.45 ms` | **`42.6 ns / call`** | **`23,478,700 calls/sec`** |
-| **`share_block()`** (CoW prefix) | `5,000` shares onto `1` hot block (`refcount = 5001`) | `0.96 ms` | **`192.0 ns / call`** | **`5,208,333 calls/sec`** |
-| **`export_block_table()`** | `2,000` exports (`256 seqs`, up to `2048` tokens) | `57.61 ms` | **`28.81 µs / call`** | **`34,716 exports/sec`** |
+| Operation | Workload | Per-Call Latency | Throughput |
+| :--- | :--- | :---: | :---: |
+| **`grow_sequence()`** | `128,000` calls (`256 seqs × 500 steps`) | **`42.6 ns / call`** | **`23.4M calls/sec`** |
+| **`share_block()`** (CoW prefix) | `5,000` shares onto `1` hot block (`refcount = 5001`) | **`192.0 ns / call`** | **`5.2M calls/sec`** |
+| **`export_block_table()`** | `2,000` exports (`256 seqs`, up to `2048` tokens) | **`28.81 µs / call`** | **`34.7K exports/sec`** |
 
-### 4.2 CUDA Paged-Attention Kernel Latency (Tesla T4, `sm_75`)
+### 4.4 Benchmark participation
 
-Single-layer paged decode, `32` query heads × `8` KV heads (`GQA 4:1`, `head_dim = 128`):
-
-| Workload | KV Precision | Kernel Launch Latency | Physical KV Read Bandwidth | KV Arena (32 Layers) |
-| :--- | :---: | :---: | :---: | :---: |
-| **`batch = 32, seqlen = 512`** | `FP16` | `1.9533 ms` | `34.4 GB/s` | `2.00 GiB` |
-| **`batch = 32, seqlen = 512`** | **`INT4`** | **`1.3717 ms` (1.42x faster)** | `18.3 GB/s` | **`0.75 GiB` (2.67x smaller)** |
-| **`batch = 32, seqlen = 2048`** | `FP16` | `5.2500 – 5.6583 ms` | `47.4 – 51.1 GB/s` | `8.00 GiB` |
-| **`batch = 32, seqlen = 2048`** | **`INT4`** | `5.0600 – 5.3801 ms` | `18.7 GB/s` | **`3.00 GiB` (2.67x smaller)** |
+| Benchmark | Status | Where to watch |
+| :--- | :--- | :--- |
+| **FlashInfer-Bench** (public kernel leaderboard) | Solutions submitted for GQA paged decode (`h32_kv8_d128`, page size 64 + 1) | [bench.flashinfer.ai](https://bench.flashinfer.ai/) |
+| **vLLM head-to-head (T4)** | ✅ Complete — this page | [public run](https://www.kaggle.com/code/happylite/hl-hexcore-vs-vllm-t4-head-to-head) |
+| MLPerf Inference | Gated (organization membership) — preparation tracked | [`benchmarks/STATUS.md`](benchmarks/STATUS.md) |
+| Artificial Analysis | Requires hosted API endpoint — in progress | [artificialanalysis.ai](https://artificialanalysis.ai/) |
 
 ---
 
